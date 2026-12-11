@@ -1671,6 +1671,144 @@ body[class].dark-mode #app .tabbar{background:#12171cf5}
 
 .jq-map-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}.jq-map-help{font-size:13px;line-height:1.6}.jq-map{touch-action:none;cursor:grab}.jq-map:active{cursor:grabbing}.jq-pref.is-target{fill:#ffcf3d;stroke:#704a00;stroke-width:4px}.jq-map-expanded{position:fixed;inset:10px;z-index:10000;overflow:auto;box-sizing:border-box;box-shadow:0 0 0 20px #183d4dcc;border:2px solid #7fa99a}.jq-map-expanded .jq-map{height:calc(100dvh - 200px);max-height:none;min-height:220px}.jq-map-expanded .jq-map-tools{position:sticky;bottom:0;background:#eaf4f7;padding:8px}.jq-map-expanded .jq-map-help{margin:8px}.jq-map{height:480px;max-height:65vh}@media(max-width:700px){.jq-map{height:390px;max-height:60vh}.jq-map-expanded .jq-map{height:calc(100dvh - 230px);max-height:none}.jq-map-tools button{font-size:14px;padding:8px 10px}}
 </style>
+<style id="school-timetable-style">
+.tt-shell{max-width:1060px;margin:0 auto;padding:12px 20px 130px;color:var(--ink,#24433b)}
+.tt-hero{padding:24px 4px 22px}.tt-eyebrow{font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--accent,#477e74);margin:0 0 8px}.tt-hero h1{font-size:30px;margin:0 0 8px}.tt-hero p{margin:8px 0}.tt-switch-note{display:inline-block;margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--card,#fff);font-size:13px}
+.tt-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 18px}.tt-shell button,.tt-shell select,.tt-shell input{font:inherit}.tt-tabs button,.tt-day-switch button,.tt-import button{border:1px solid var(--border,#c8d8d0);background:var(--card,#fff);color:inherit;border-radius:12px;min-height:46px;padding:10px 12px;font-weight:700;cursor:pointer}.tt-tabs button[aria-pressed=true],.tt-day-switch button[aria-pressed=true],.tt-import .tt-primary{background:#276c60;color:#fff;border-color:#276c60}.tt-card{padding:24px;background:var(--card,#fff);border:1px solid var(--border,#c8d8d0);border-radius:20px}.tt-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0}.tt-heading h2{margin:0;font-size:24px}.tt-pill{padding:8px 12px;border-radius:30px;background:#e8f2ed;color:#23594b;font-weight:700}.tt-meta{font-size:13px;line-height:1.8;opacity:.82}.tt-day-switch{display:flex;gap:8px}.tt-day-switch button{min-width:72px}.tt-lessons{list-style:none;margin:16px 0 24px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tt-lessons li{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--border,#c8d8d0);border-radius:14px}.tt-period{display:grid;place-items:center;background:#edf3ee;color:#375e50;border-radius:12px;min-width:38px;height:38px;font-weight:800}.tt-lessons strong{font-size:19px}.tt-topic{display:block;font-size:13px;line-height:1.5;margin-top:4px;opacity:.8}.tt-day-notes{display:flex;gap:8px;flex-wrap:wrap}.tt-day-notes span{padding:6px 12px;background:#fff2da;color:#76521c;border-radius:8px;font-size:13px}.tt-bag{display:flex;flex-wrap:wrap;gap:10px}.tt-bag label{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 16px;border:1px solid var(--border,#c8d8d0);border-radius:12px;cursor:pointer}.tt-bag input{width:22px;height:22px;accent-color:#276c60}.tt-bag input:checked+span{text-decoration:line-through;opacity:.65}.tt-bag-heading{margin-top:20px}.tt-empty{padding:26px 18px;background:var(--bg-parent,#f4f6f2);border-radius:14px;line-height:1.8}.tt-empty strong{font-size:20px}.tt-week-label{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-weight:700}.tt-week-label select{max-width:100%;padding:10px;border:1px solid var(--border,#c8d8d0);border-radius:10px;background:var(--card,#fff);color:inherit}.tt-table-wrap{max-width:100%;overflow:auto;border:1px solid var(--border,#c8d8d0);border-radius:12px;overscroll-behavior-x:contain}.tt-table{width:100%;min-width:790px;border-collapse:collapse;font-size:14px;table-layout:fixed}.tt-table caption{text-align:left;padding:12px;font-weight:700}.tt-table th,.tt-table td{border:1px solid var(--border,#c8d8d0);padding:10px 8px;vertical-align:top;overflow-wrap:anywhere}.tt-table th:first-child{width:56px;position:sticky;left:0;background:var(--card,#fff);z-index:1}.tt-table thead th{background:var(--bg-parent,#edf3ee)}.tt-table th button{padding:2px 0;background:none;border:0;color:inherit;font-weight:700;cursor:pointer;min-height:44px}.tt-table small{display:block;margin-top:6px;font-size:11px;line-height:1.6}.tt-muted{opacity:.55;background:var(--bg-parent,#f2f3f0)}.tt-notice{border-bottom:1px solid var(--border,#c8d8d0);padding:14px 0;overflow-wrap:anywhere}.tt-notice:last-child{border-bottom:0}.tt-notice h3{margin:4px 0 8px;font-size:18px}.tt-notice p{line-height:1.9;margin:8px 0}.tt-related{margin-top:26px;border-top:1px solid var(--border,#c8d8d0);padding-top:12px}.tt-bag-day{padding:12px 0 22px;border-bottom:1px solid var(--border,#c8d8d0)}.tt-range-note,.tt-feedback{padding:12px;border-radius:10px;background:#edf3e8;color:#335c37;line-height:1.8}.tt-error{padding:12px;border-radius:10px;background:#fff0ed;color:#923d32;line-height:1.8}.tt-import{margin-top:20px;padding:18px;border:1px solid var(--border,#c8d8d0);border-radius:16px;background:var(--card,#fff);font-size:14px;line-height:1.8}.tt-import summary{cursor:pointer;font-weight:700;min-height:28px}.tt-import label{display:block;margin:14px 0}.tt-import textarea,.tt-import input,.tt-import select{display:block;width:100%;max-width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--border,#c8d8d0);border-radius:9px;background:var(--card,#fff);color:inherit;font:inherit}.tt-import button{margin:8px 8px 8px 0}.tt-preview{margin-top:20px;padding-top:14px;border-top:1px solid var(--border,#c8d8d0)}.tt-editor-day{padding:12px;border:1px solid var(--border,#c8d8d0);border-radius:10px;margin:10px 0}.tt-sync{padding-inline:8px}.tt-shell :focus-visible{outline:3px solid #df9b30;outline-offset:3px}
+body.dark-mode .tt-switch-note,body.dark-mode .tt-empty,body.dark-mode .tt-table thead th,body.dark-mode .tt-muted{background:#202d35}body.dark-mode .tt-period,body.dark-mode .tt-pill{background:#29463e;color:#d1eddf}body.dark-mode .tt-range-note,body.dark-mode .tt-feedback{background:#284139;color:#d8eee0}body.dark-mode .tt-error{background:#502b28;color:#ffe3df}body.dark-mode .tt-day-notes span{background:#473e2c;color:#f9dfab}
+@media(max-width:600px){.tt-shell{padding:8px 12px 130px}.tt-hero{padding:20px 4px}.tt-tabs{grid-template-columns:repeat(2,1fr)}.tt-card{padding:18px 14px}.tt-lessons{grid-template-columns:1fr}.tt-heading h2{font-size:21px}.tt-import{padding:14px}.tt-bag label{width:100%;box-sizing:border-box}}
+@media print{.tt-tabs,.tt-day-switch,.tt-import,.tt-sync{display:none}.tt-shell{padding:0}.tt-table-wrap{overflow:visible}.tt-table{min-width:0;font-size:10px}.tt-card{padding:0;border:0}.tt-table th,.tt-table td{padding:5px}}
+
+</style>
+<script id="school-timetable-module">
+/* 学校の時間割。個人データは配信コードに含めず、認証済みの家族共有に保存する。 */
+(function(root){
+  'use strict';
+  var KIND='school-timetable-v1', FORMAT='rihoko-school-week', CHECK_KEY='rihoko-school-bag-v1';
+  var DAY_MS=86400000, WEEK=['日','月','火','水','木','金','土'];
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function dateOK(v){return typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v+'T00:00:00Z'))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;}
+  function plusDay(s,n){return new Date(Date.parse(s+'T00:00:00Z')+n*DAY_MS).toISOString().slice(0,10);}
+  function clock(now){var d=new Date((now==null?Date.now():Number(now))+9*3600000);var today=d.toISOString().slice(0,10),tomorrow=plusDay(today,1);return {today:today,tomorrow:tomorrow,target:d.getUTCHours()>=17?tomorrow:today,isTomorrow:d.getUTCHours()>=17};}
+  function label(s){if(!dateOK(s))return '';var d=new Date(s+'T00:00:00Z');return (d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日（'+WEEK[d.getUTCDay()]+'）';}
+  function text(v,max){if(typeof v!=='string'||v.length>max)throw Error('文字の形式・長さを確認してください。');return v.trim();}
+  function list(v,max,count){if(!Array.isArray(v)||v.length>count)throw Error('一覧の形式・件数を確認してください。');return v.map(function(x){return text(x,max);}).filter(Boolean);}
+  function validate(raw){
+    var p=typeof raw==='string'?JSON.parse(raw):raw;
+    if(!p||p.format!==FORMAT||p.version!==1||!dateOK(p.weekStart)||new Date(p.weekStart+'T00:00:00Z').getUTCDay()!==1)throw Error('週の開始日（月曜日）を確認してください。');
+    if(!Array.isArray(p.days)||p.days.length!==7)throw Error('月曜日から日曜日まで7日分が必要です。');
+    var q={format:FORMAT,version:1,weekStart:p.weekStart,source:text(p.source||'',120),issuedOn:p.issuedOn||'',days:[],notices:[]};
+    if(q.issuedOn&&!dateOK(q.issuedOn))throw Error('発行日を確認してください。');
+    q.days=p.days.map(function(d,i){
+      if(!d||d.date!==plusDay(q.weekStart,i)||['school','closed','unknown'].indexOf(d.status)<0)throw Error('日付と登校・休校の区分を確認してください。');
+      if(!Array.isArray(d.lessons)||d.lessons.length>9)throw Error('授業は1日9時間目までです。');
+      var periods=[];var lessons=d.lessons.map(function(l){if(!Number.isInteger(l.period)||l.period<1||l.period>9||periods.indexOf(l.period)>=0)throw Error('時間目が重複または不正です。');periods.push(l.period);var subject=text(l.subject,30);if(!subject)throw Error('教科を入力してください。');return {period:l.period,subject:subject,topic:text(l.topic||'',120)};}).sort(function(a,b){return a.period-b.period;});
+      var dismissal=d.dismissal||'';if(dismissal&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(dismissal))throw Error('下校時刻を確認してください。');
+      var items=list(d.items||[],80,30),notes=list(d.notes||[],200,15);
+      if(d.status!=='school'&&(lessons.length||items.length||dismissal))throw Error('休校・未確認の日に授業や持ち物は登録できません。');
+      return {date:d.date,status:d.status,lessons:lessons,dismissal:dismissal,items:items,notes:notes};
+    });
+    if(!Array.isArray(p.notices||[])||(p.notices||[]).length>30)throw Error('お知らせの件数を確認してください。');
+    q.notices=(p.notices||[]).map(function(n){var dates=n.dates||[];if(!Array.isArray(dates)||dates.length>31||dates.some(function(d){return !dateOK(d);}))throw Error('お知らせの日付を確認してください。');return {title:text(n.title,80),body:text(n.body,1200),dates:dates.slice()};});
+    if(JSON.stringify(q).length>30000)throw Error('1週分のデータが大きすぎます。');
+    return q;
+  }
+  function isRecord(e){return !!e&&(e.kind===KIND||String(e.id||'').indexOf('school-week:')===0);}
+  function record(p){p=validate(p);return {id:'school-week:'+p.weekStart,kind:KIND,title:'',date:'',recurring:false,schoolWeek:p};}
+  function getPacks(records){var result=[],errors=0;(records||[]).filter(isRecord).forEach(function(r){try{result.push(validate(r.schoolWeek));}catch(e){errors++;}});result.sort(function(a,b){return a.weekStart.localeCompare(b.weekStart);});return {packs:result,errors:errors};}
+  function findDay(packs,date){for(var i=0;i<packs.length;i++){var day=packs[i].days.find(function(d){return d.date===date;});if(day)return {pack:packs[i],day:day};}return null;}
+  function selectWeek(packs,date){return packs.find(function(p){return date>=p.weekStart&&date<=plusDay(p.weekStart,6);})||packs.find(function(p){return p.weekStart>date;})||packs[packs.length-1]||null;}
+  function noticesFor(packs,date){var seen={};return packs.reduce(function(out,p){p.notices.forEach(function(n){var key=n.title+'|'+n.body;if(n.dates.indexOf(date)>=0&&!seen[key]){seen[key]=true;out.push(n);}});return out;},[]);}
+  function checkId(date,item){return JSON.stringify([date,item]);}
+  function createChecks(storage){
+    function read(){var s=JSON.parse(storage.getItem(CHECK_KEY)||'{}');if(!s||Array.isArray(s)||typeof s!=='object')throw Error('持ち物チェックを読み込めません。');return s;}
+    return {has:function(d,item){return read()[checkId(d,item)]===true;},set:function(d,item,value){var s=read();if(value)s[checkId(d,item)]=true;else delete s[checkId(d,item)];storage.setItem(CHECK_KEY,JSON.stringify(s));}};
+  }
+  var ui={tab:'day',mode:'auto',week:null,date:null,notice:'',error:'',draft:null,showImport:false,rawText:'',editorValues:{}},options=null,lastSignature='',timer=null;
+  function noticeHTML(n){return '<article class="tt-notice"><h3>'+esc(n.title)+'</h3>'+(n.dates.length?'<p class="tt-meta">'+n.dates.map(label).map(esc).join('・')+'</p>':'')+'<p>'+esc(n.body).replace(/\n/g,'<br>')+'</p></article>';}
+  function dayHTML(day,date,packs){
+    var html='<div class="tt-heading"><h2>'+esc(label(date))+'</h2>'+(day&&day.dismissal?'<span class="tt-pill">下校 '+esc(day.dismissal)+'</span>':'')+'</div>';
+    if(!day||day.status==='unknown')html+='<div class="tt-empty"><strong>時間割はまだ確認できません</strong><p>'+(day?'この日の授業・休校は、資料に記載されていません。':'この日の時間割は未登録です。週間時間割で登録済みの週を見られます。')+'</p></div>';
+    else if(day.status==='closed')html+='<div class="tt-empty"><strong>学校はお休みです</strong><p>この日は休校と記載されています。</p></div>';
+    else {
+      if(day.notes.length)html+='<div class="tt-day-notes">'+day.notes.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div>';
+      html+='<ol class="tt-lessons">'+day.lessons.map(function(l){return '<li><span class="tt-period">'+l.period+'</span><div><strong>'+esc(l.subject)+'</strong>'+(l.topic?'<span class="tt-topic">'+esc(l.topic)+'</span>':'')+'</div></li>';}).join('')+'</ol>';
+      html+=bagHTML(day,true);
+    }
+    var notices=noticesFor(packs,date);if(notices.length)html+='<section class="tt-related"><h3>この日のお知らせ</h3>'+notices.map(noticeHTML).join('')+'</section>';
+    return html;
+  }
+  function bagHTML(day,heading){
+    var html=heading?'<h3 class="tt-bag-heading">持ち物をじゅんびしよう</h3>':'';
+    if(day.status==='closed')return html+'<p class="tt-meta">休校</p>';
+    if(day.status==='unknown')return html+'<p class="tt-meta">資料に記載なし</p>';
+    if(!day.items.length)return html+'<p class="tt-meta">持ち物欄に追加の指定はありません。いつもの持ち物は別に確認しましょう。</p>';
+    var checks;try{checks=createChecks(options.storage);}catch(e){}
+    html+='<div class="tt-bag">'+day.items.map(function(item,i){var checked=false;try{checked=checks.has(day.date,item);}catch(e){ui.error=e.message;}return '<label><input type="checkbox" data-tt-check="'+i+'" data-date="'+day.date+'" '+(checked?'checked':'')+'><span>'+esc(item)+'</span></label>';}).join('')+'</div>';
+    return html;
+  }
+  function weekHTML(pack,packs){
+    if(!pack)return '<div class="tt-empty">時間割がまだ登録されていません。</div>';
+    var rows=Array.from({length:Math.max(7,...pack.days.map(function(d){return Math.max(0,...d.lessons.map(function(l){return l.period;}));}))},function(_,i){return i+1;});
+    var html='<p class="tt-meta">横にスクロールできます。日付を押すと、その日の詳しい内容を表示します。</p><div class="tt-table-wrap" role="region" aria-label="1週間の時間割" tabindex="0"><table class="tt-table"><caption>'+esc(label(pack.weekStart))+'からの時間割</caption><thead><tr><th scope="col">時間</th>'+pack.days.map(function(d){return '<th scope="col"><button type="button" data-tt-date="'+d.date+'">'+esc(label(d.date))+'</button></th>';}).join('')+'</tr></thead><tbody>';
+    html+='<tr><th scope="row">行事</th>'+pack.days.map(function(d){return '<td>'+esc(d.notes.join(' / ')||(d.status==='closed'?'休校':d.status==='unknown'?'未確認':'—'))+'</td>';}).join('')+'</tr>';
+    rows.forEach(function(n){html+='<tr><th scope="row">'+n+'</th>'+pack.days.map(function(d){var l=d.lessons.find(function(x){return x.period===n;});return '<td class="'+(d.status!=='school'?'tt-muted':'')+'">'+(l?'<strong>'+esc(l.subject)+'</strong>'+(l.topic?'<small>'+esc(l.topic)+'</small>':''):(n===1?(d.status==='closed'?'休校':d.status==='unknown'?'未確認':'—'):'—'))+'</td>';}).join('')+'</tr>';});
+    html+='<tr><th scope="row">下校</th>'+pack.days.map(function(d){return '<td>'+esc(d.dismissal||'—')+'</td>';}).join('')+'</tr><tr><th scope="row">持ち物</th>'+pack.days.map(function(d){return '<td>'+d.items.map(esc).join('<br>')+(d.items.length?'':d.status==='school'?'追加指定なし':'—')+'</td>';}).join('')+'</tr></tbody></table></div>';return html;
+  }
+  function packSummary(p){return '<strong>'+esc(label(p.weekStart))+'からの1週間</strong><ul>'+p.days.map(function(d){return '<li>'+esc(label(d.date))+'：'+(d.status==='closed'?'休校':d.status==='unknown'?'未確認':esc(d.lessons.map(function(l){return l.period+' '+l.subject;}).join(' / ')))+(d.dismissal?' ／ 下校 '+esc(d.dismissal):'')+(d.items.length?' ／ 持ち物 '+d.items.map(esc).join('・'):'')+'</li>';}).join('')+'</ul><p>お知らせ '+p.notices.length+'件</p>' +p.notices.map(noticeHTML).join('');}
+  function editorHTML(p){
+    return '<form data-tt-edit-form><h3>読み取り内容の確認・修正</h3><p class="tt-meta">教科は「1 国語」の形で1行ずつ。内容も書くときは「1 国語 | 内容」。持ち物・連絡は1行に1つです。</p>'+p.days.map(function(d,i){return '<details class="tt-editor-day"><summary>'+esc(label(d.date))+'</summary><label>登校・休校<select data-edit-status="'+i+'">'+[['school','授業あり'],['closed','休校'],['unknown','未確認']].map(function(v){return '<option value="'+v[0]+'" '+(d.status===v[0]?'selected':'')+'>'+v[1]+'</option>';}).join('')+'</select></label><label>授業<textarea rows="7" data-edit-lessons="'+i+'">'+esc(d.lessons.map(function(l){return l.period+' '+l.subject+(l.topic?' | '+l.topic:'');}).join('\n'))+'</textarea></label><label>下校時刻<input type="time" data-edit-dismissal="'+i+'" value="'+esc(d.dismissal)+'"></label><label>持ち物<textarea rows="3" data-edit-items="'+i+'">'+esc(d.items.join('\n'))+'</textarea></label><label>この日の連絡<textarea rows="3" data-edit-notes="'+i+'">'+esc(d.notes.join('\n'))+'</textarea></label></details>';}).join('')+'<button type="submit">修正をプレビューに反映</button></form>';
+  }
+  function mount(host,opts){
+    if(opts)options=opts;if(!host||!options)return;
+    var parsed=getPacks(options.getRecords()),packs=parsed.packs,c=clock(),target=ui.mode==='auto'?c.target:ui.mode==='today'?c.today:ui.mode==='tomorrow'?c.tomorrow:ui.date;
+    var pack=packs.find(function(p){return p.weekStart===ui.week;})||selectWeek(packs,c.target),found=findDay(packs,target);
+    var autoTitle=c.isTomorrow?'明日の時間割':'今日の時間割';
+    var html='<div class="tt-shell"><header class="tt-hero"><p class="tt-eyebrow">SCHOOL NOTE</p><h1>時間割</h1><p>授業と持ち物を、ひとつずつ。</p><span class="tt-switch-note">毎日17時に明日の分へ切り替わります</span></header><nav class="tt-tabs" aria-label="時間割のメニュー">'+[['day',autoTitle],['week','週間時間割'],['bag','週間の持ち物'],['news','お知らせ']].map(function(t){return '<button type="button" data-tt-tab="'+t[0]+'" aria-pressed="'+(ui.tab===t[0])+'">'+t[1]+'</button>';}).join('')+'</nav>';
+    if(ui.notice)html+='<p class="tt-feedback" role="status">'+esc(ui.notice)+'</p>';
+    if(ui.error)html+='<p class="tt-error" role="alert">'+esc(ui.error)+'</p>';
+    if(parsed.errors)html+='<p class="tt-error">読み込めない時間割があります。保護者の方が元の資料を確認してください。</p>';
+    html+='<section class="tt-card">';
+    if(ui.tab==='day'){
+      html+='<div class="tt-day-switch">'+[['auto','自動'],['today','今日'],['tomorrow','明日']].map(function(t){return '<button type="button" data-tt-mode="'+t[0]+'" aria-pressed="'+(ui.mode===t[0])+'">'+t[1]+'</button>';}).join('')+'</div><p class="tt-meta">'+(ui.mode==='auto'?'いまは「'+(c.isTomorrow?'明日':'今日')+'」を表示中。':ui.mode==='date'?'選んだ日を表示中。「自動」で時刻に合わせた表示に戻ります。':'「'+(ui.mode==='today'?'今日':'明日')+'」を表示中。17時に「自動」に戻ります。')+'</p>';
+      html+=dayHTML(found&&found.day,target,packs);
+    }else{
+      html+='<label class="tt-week-label">表示する週<select data-tt-week'+(!packs.length?' disabled':'')+'>'+(!packs.length?'<option>未登録</option>':packs.map(function(p){return '<option value="'+p.weekStart+'" '+(pack&&p.weekStart===pack.weekStart?'selected':'')+'>'+esc(label(p.weekStart))+'〜</option>';}).join(''))+'</select></label>';
+      if(pack){html+='<p class="tt-meta">'+esc(pack.source)+(pack.issuedOn?' ／ '+esc(pack.issuedOn)+' 発行':'')+'</p>';if(c.target<pack.weekStart||c.target>plusDay(pack.weekStart,6))html+='<p class="tt-range-note">いま表示しているのは '+esc(label(pack.weekStart))+'からの週です。</p>';}
+      if(ui.tab==='week')html+=weekHTML(pack,packs);
+      if(ui.tab==='bag')html+='<p class="tt-meta">学校のお便りにある持ち物です。チェックは日付ごと・この端末に保存します。</p>'+(pack?pack.days.map(function(d){return '<article class="tt-bag-day"><h3>'+esc(label(d.date))+'</h3>'+bagHTML(d,false)+'</article>';}).join(''):'<p>時間割がまだ登録されていません。</p>');
+      if(ui.tab==='news')html+=(pack&&pack.notices.length?pack.notices.map(noticeHTML).join(''):'<div class="tt-empty">この週のお知らせはまだありません。</div>');
+    }
+    html+='</section><p class="tt-meta tt-sync">'+esc(options.syncStatus())+'<br>持ち物チェックはこの端末だけに保存します。</p>';
+    html+='<details class="tt-import" '+(ui.showImport?'open':'')+'><summary>保護者：時間割を登録・修正</summary><p>このチャットにPDFやスクショを送って作った時間割データを登録します。ここでのPDF・画像の自動読み取りには、まだ対応していません。</p><label>時間割データのファイル<input type="file" accept=".json,application/json" data-tt-file></label><label>時間割データを貼り付け<textarea rows="4" data-tt-json placeholder="チャットで作った時間割データ"></textarea></label><button type="button" data-tt-preview>内容を確認する</button>'+(pack?'<button type="button" data-tt-existing>表示中の週を修正する</button>':'');
+    if(ui.draft){html+='<div class="tt-preview">'+packSummary(ui.draft)+(packs.some(function(p){return p.weekStart===ui.draft.weekStart;})?'<p class="tt-range-note">同じ週の登録内容を置き換えます。他の週は残ります。</p>':'')+editorHTML(ui.draft)+'<button class="tt-primary" type="button" data-tt-save>この内容で登録して共有</button><button type="button" data-tt-cancel>取りやめる</button></div>';}
+    html+='</details></div>';host.innerHTML=html;bind(host,packs,pack);startClock();lastSignature=c.today+'|'+c.isTomorrow;
+  }
+  function redraw(){if(typeof document==='undefined')return;var host=document.getElementById('schoolTimetable');if(host)mount(host);}
+  function bind(host,packs,pack){
+    host.querySelectorAll('[data-tt-tab]').forEach(function(b){b.onclick=function(){ui.tab=b.dataset.ttTab;redraw();};});
+    host.querySelectorAll('[data-tt-mode]').forEach(function(b){b.onclick=function(){ui.mode=b.dataset.ttMode;redraw();};});
+    host.querySelectorAll('[data-tt-date]').forEach(function(b){b.onclick=function(){ui.mode='date';ui.date=b.dataset.ttDate;ui.tab='day';redraw();};});
+    var weeks=host.querySelector('[data-tt-week]');if(weeks)weeks.onchange=function(){ui.week=weeks.value;redraw();};
+    host.querySelectorAll('[data-tt-check]').forEach(function(b){b.onchange=function(){var day=findDay(packs,b.dataset.date);if(!day)return;try{createChecks(options.storage).set(day.day.date,day.day.items[Number(b.dataset.ttCheck)],b.checked);}catch(e){b.checked=!b.checked;ui.error='チェックを保存できませんでした。'+e.message;redraw();}};});
+    var details=host.querySelector('.tt-import');details.ontoggle=function(){ui.showImport=details.open;};
+    var rawInput=host.querySelector('[data-tt-json]');rawInput.value=ui.rawText;rawInput.oninput=function(){ui.rawText=rawInput.value;};
+    function preview(raw){try{ui.draft=validate(raw);ui.editorValues={};ui.error='';ui.notice='内容を確認してから登録してください。';ui.showImport=true;}catch(e){ui.error='読み込めませんでした。'+e.message;ui.draft=null;}redraw();}
+    host.querySelector('[data-tt-preview]').onclick=function(){preview(host.querySelector('[data-tt-json]').value);};
+    host.querySelector('[data-tt-file]').onchange=async function(e){var f=e.target.files[0];if(!f)return;if(f.size>100000){ui.error='ファイルが大きすぎます。';redraw();return;}try{preview(await f.text());}catch(err){ui.error='ファイルを読み込めませんでした。';redraw();}};
+    var existing=host.querySelector('[data-tt-existing]');if(existing)existing.onclick=function(){ui.draft=validate(pack);ui.editorValues={};ui.showImport=true;redraw();};
+    var edit=host.querySelector('[data-tt-edit-form]');if(edit)edit.onsubmit=function(e){e.preventDefault();try{var p=validate(ui.draft);p.days.forEach(function(d,i){d.status=edit.querySelector('[data-edit-status="'+i+'"]').value;d.dismissal=edit.querySelector('[data-edit-dismissal="'+i+'"]').value;d.items=edit.querySelector('[data-edit-items="'+i+'"]').value.split('\n').filter(Boolean);d.notes=edit.querySelector('[data-edit-notes="'+i+'"]').value.split('\n').filter(Boolean);d.lessons=edit.querySelector('[data-edit-lessons="'+i+'"]').value.split('\n').filter(function(s){return s.trim();}).map(function(s){var m=s.trim().match(/^(\d)\s+([^|]+?)(?:\s*\|\s*(.*))?$/);if(!m)throw Error('授業は「1 国語」のように入力してください。');return {period:Number(m[1]),subject:m[2].trim(),topic:m[3]||''};});});ui.draft=validate(p);ui.editorValues={};ui.error='';ui.notice='修正を反映しました。最後に「この内容で登録して共有」を押してください。';}catch(err){ui.error=err.message;}redraw();};
+    if(edit)edit.querySelectorAll('input,textarea,select').forEach(function(el){var key=Array.from(el.attributes).find(function(a){return a.name.indexOf('data-edit-')===0;});if(!key)return;var id=key.name+':'+key.value;if(Object.prototype.hasOwnProperty.call(ui.editorValues,id))el.value=ui.editorValues[id];el.oninput=function(){ui.editorValues[id]=el.value;};el.onchange=el.oninput;});
+    var save=host.querySelector('[data-tt-save]');if(save)save.onclick=function(){if(Object.keys(ui.editorValues).length){ui.error='修正内容をプレビューに反映してから登録してください。';redraw();return;}try{options.saveRecord(record(ui.draft));ui.week=ui.draft.weekStart;ui.draft=null;ui.rawText='';ui.showImport=false;ui.tab='week';ui.notice='この端末に登録しました。共有状態を下に表示しています。';ui.error='';redraw();}catch(e){ui.error='登録できませんでした。'+e.message;redraw();}};
+    var cancel=host.querySelector('[data-tt-cancel]');if(cancel)cancel.onclick=function(){ui.draft=null;ui.notice='登録を取りやめました。';redraw();};
+  }
+  function refreshClock(){var c=clock(),sig=c.today+'|'+c.isTomorrow;if(sig!==lastSignature){lastSignature=sig;ui.mode='auto';redraw();}}
+  function startClock(){if(timer||!root.setInterval)return;timer=root.setInterval(refreshClock,1000);if(root.addEventListener){root.addEventListener('focus',refreshClock);root.addEventListener('pageshow',refreshClock);}if(typeof document!=='undefined')document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshClock();});}
+  var api={validate:validate,record:record,isRecord:isRecord,getPacks:getPacks,findDay:findDay,selectWeek:selectWeek,clock:clock,plusDay:plusDay,noticesFor:noticesFor,createChecks:createChecks,mount:mount,refreshClock:refreshClock};
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SchoolTimetable=api;
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
 </head>
 <body>
 <style>
@@ -7277,7 +7415,7 @@ window.ReviewPacks=[
 (function(){
   "use strict";
 
-  var APP_VERSION = "2026.12.12.2";
+  var APP_VERSION = "2026.12.12.3";
 
   var STORAGE_KEY = "riho-study-state-v1";
   var state = {
@@ -7331,6 +7469,13 @@ window.ReviewPacks=[
     } catch(e) { /* ignore */ }
   }
 
+  function normalEvents(){return state.events.filter(function(e){return !SchoolTimetable.isRecord(e);});}
+  function saveSchoolWeek(item){
+    var next=state.events.filter(function(e){return e.id!==item.id;}).concat([item]);
+    localStorage.setItem(STORAGE_KEY,JSON.stringify({todos:state.todos,events:next,units:state.units,routines:state.routines,routineDone:state.routineDone}));
+    state.events=next;
+    if(familySync)familySync.enqueue({type:'upsert',collection:'events',item:item});
+  }
   function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
   function todayStr(){
     var d = new Date();
@@ -7575,7 +7720,10 @@ window.ReviewPacks=[
     document.body.classList.toggle("hide-reading", !isParent && !state.showReading);
     app.innerHTML = isParent ? renderParent() : renderChild();
     bindEvents();
-    if(window.HomeCompanion) HomeCompanion.mount(function(){return state.events;});
+    if(window.HomeCompanion) HomeCompanion.mount(function(){return normalEvents();});
+    if(window.SchoolTimetable) SchoolTimetable.mount(document.getElementById('schoolTimetable'),{
+      storage:localStorage,getRecords:function(){return state.events;},saveRecord:saveSchoolWeek,syncStatus:syncStatusText
+    });
     if (window.LearningContent) {LearningContent.mount(document.getElementById('learningContent'),isParent);LearningContent.mountSettings(document.getElementById('adaptiveSettings'));}
     if (window.ReviewStudy) ReviewStudy.mount(document.getElementById(isParent?'reviewAdmin':'reviewContent'),isParent);
     if(contentSelection){var restored=Array.from(app.querySelectorAll('#learningContent textarea')).find(function(el){return contentSelection.isImport?el.hasAttribute('data-import-text'):el.getAttribute('data-answer')===contentSelection.answer;});if(restored){restored.focus({preventScroll:true});restored.setSelectionRange(contentSelection.start,contentSelection.end);}}
@@ -7587,7 +7735,7 @@ window.ReviewPacks=[
     review:   { icon: "📝", label: "塾の復習" },
     manabu:   { icon: "📚", label: "探偵クイズ" },
     dekita:   { icon: "🌟", label: "できた" },
-    calendar: { icon: "📅", label: "カレンダー" }
+    calendar: { icon: "📅", label: "時間割" }
   };
   var DEFAULT_TAB_ORDER = ["home","review","manabu","dekita","calendar"];
   var tabPreferences = {hidden:[],start:'home'};
@@ -7618,7 +7766,7 @@ window.ReviewPacks=[
     else if (state.view === "review") body = '<div class="greeting"><p class="hello">塾の復習</p><p class="date">短いおさらいを、自分のペースで</p></div><section id="reviewContent" aria-label="塾の復習"></section>';
     else if (state.view === "manabu") body = renderManabu();
     else if (state.view === "dekita") body = renderDekita();
-    else if (state.view === "calendar") body = renderParentCalendar();
+    else if (state.view === "calendar") body = '<section id="schoolTimetable" aria-label="学校の時間割"></section>';
 
     var order = getVisibleTabs();
     return (
@@ -7720,6 +7868,7 @@ window.ReviewPacks=[
 
   // 予定が指定日に発生するか(単発 or 毎週くり返し)を判定
   function eventOccursOnDate(ev, dateStr){
+    if(SchoolTimetable.isRecord(ev))return false;
     if (!ev.recurring) return ev.date === dateStr;
     var dow = new Date(dateStr + "T00:00:00").getDay();
     if ((ev.days || []).indexOf(dow) === -1) return false;
@@ -7734,7 +7883,7 @@ window.ReviewPacks=[
     for (var i = 0; i < 60; i++) {
       var d = new Date(); d.setDate(d.getDate() + i);
       var dateStr = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
-      state.events.forEach(function(ev){
+      normalEvents().forEach(function(ev){
         if (!eventOccursOnDate(ev, dateStr)) return;
         var dt = new Date(dateStr + "T" + (ev.time || "23:59"));
         if (dt < now) return;
@@ -8035,7 +8184,7 @@ window.ReviewPacks=[
     for (var day=1; day<=daysInMonth; day++){
       var dateStr = year + "-" + String(month).padStart(2,"0") + "-" + String(day).padStart(2,"0");
       var items = combinedItemsForDate(dateStr);
-      var hasEvent = state.events.some(function(e){ return eventOccursOnDate(e, dateStr); });
+      var hasEvent = normalEvents().some(function(e){ return eventOccursOnDate(e, dateStr); });
       var count = items.length;
       var achieved = !!rewardDates[dateStr] || (count > 0 && items.every(function(item){ return item.done; }));
       var isToday = dateStr === today;
@@ -8062,7 +8211,7 @@ window.ReviewPacks=[
 
   function renderCalendarDayDetail_(dateStr, homeCards){
     var items = combinedItemsForDate(dateStr);
-    var events = state.events.filter(function(e){ return eventOccursOnDate(e, dateStr); });
+    var events = normalEvents().filter(function(e){ return eventOccursOnDate(e, dateStr); });
     var html = '<div class="panel"><h2>' + fmtDateLong(dateStr) + '</h2>';
     if (items.length === 0 && events.length === 0) {
       html += '<div class="future-note">この日の予定・ToDoはありません。</div>';
@@ -8377,7 +8526,7 @@ window.ReviewPacks=[
     }).join("");
   }
   function renderEventRows(){
-    var list = state.events.slice().sort(function(a,b){ return (a.date+(a.time||"")) < (b.date+(b.time||"")) ? -1 : 1; }).slice(0,20);
+    var list = normalEvents().slice().sort(function(a,b){ return (a.date+(a.time||"")) < (b.date+(b.time||"")) ? -1 : 1; }).slice(0,20);
     if (list.length === 0) return '<div class="future-note">まだ予定が登録されていません。</div>';
     return list.map(function(e){
       var recurStr = e.recurring ? ((e.days||[]).slice().sort().map(function(d){return WEEKDAY_LABELS[d];}).join("") + "曜 毎週") : fmtDate(e.date);
@@ -8989,6 +9138,10 @@ window.ReviewPacks=[
     tabPreferences.hidden=tabPreferences.hidden.filter(function(id){return id!=='review'&&id!=='manabu';});
     if(['sora','kumi'].includes(tabPreferences.start))tabPreferences.start='home';
     tabPreferences.studyLayout='review-v1';saveTabPreferences();
+  }
+  if(tabPreferences.timetableLayout!=='school-v1'){
+    tabPreferences.hidden=tabPreferences.hidden.filter(function(id){return id!=='calendar';});
+    tabPreferences.timetableLayout='school-v1';saveTabPreferences();
   }
   state.view=(window.LearningContent && LearningContent.shouldResume() && getVisibleTabs().includes("manabu"))?"manabu":startupView();
   initFamilySync();
