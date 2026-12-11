@@ -1665,6 +1665,12 @@ body[class].dark-mode #app :is(.hero-start,.btn-primary){background:#6e9bd6;colo
 body[class].dark-mode #app .tabbar{background:#12171cf5}
 }
 </style>
+<style>.daily-detective-card{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border:1px solid #c3d9ce;background:#f3faf5}.daily-detective-card .todo-title,.daily-detective-card .todo-meta{display:block}.daily-detective-card>.check{flex:none}.daily-detective-dialog{box-sizing:border-box;width:min(880px,calc(100% - 20px));max-height:92dvh;overflow:auto;border:1px solid #bdd3cb;border-radius:22px;padding:24px;background:#fafcf8;color:#244c45;font:17px/1.8 sans-serif}.daily-detective-dialog::backdrop{background:#122d38b3}.daily-detective-dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px}.daily-detective-dialog h2{margin:0;font-size:25px}.daily-detective-dialog h3{font-size:23px}.daily-detective-dialog p{white-space:pre-wrap}.daily-detective-dialog button{min-height:46px;padding:10px 16px;border:1px solid #8eb5a6;border-radius:12px;background:white;color:#244c45;font:inherit;cursor:pointer}.daily-detective-dialog button:focus-visible{outline:3px solid #397fba;outline-offset:3px}.daily-detective-dialog button[aria-pressed=true]{background:#d8ede1;border:2px solid #286c5c}.dd-passage,.dd-hint,.dd-solution{padding:18px;background:#edf2e9;border-radius:14px}.dd-prompt{font-weight:bold;font-size:20px}.dd-choices{display:grid;gap:10px}.dd-actions,.dd-ratings{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.dd-paper{display:block;padding:12px 0}.dd-paper input{width:22px;height:22px;vertical-align:middle}.daily-detective-dialog textarea{box-sizing:border-box;width:100%;font:inherit;padding:12px}.dd-note{font-size:12px;color:#597268}.dd-done{background:#d9efdf;padding:16px;border-radius:12px;font-weight:bold}.daily-detective-dialog [data-dd-error]{color:#943a21}.daily-detective-dialog [data-dd-error]:empty{display:none}.dd-map.jq-app{padding:0;border:0}.dd-map .jq-pref{pointer-events:none}.dd-map .jq-map{height:400px}.dd-map .jq-map-expanded .jq-map{height:calc(100dvh - 200px)}
+@media(max-width:600px){.daily-detective-dialog{padding:18px 14px}.daily-detective-dialog header{align-items:flex-start}.daily-detective-dialog header button{font-size:14px}.dd-map .jq-map{height:330px}.dd-ratings{display:grid}}
+@media print{.daily-detective-dialog{display:none}}
+
+.jq-map-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}.jq-map-help{font-size:13px;line-height:1.6}.jq-map{touch-action:none;cursor:grab}.jq-map:active{cursor:grabbing}.jq-pref.is-target{fill:#ffcf3d;stroke:#704a00;stroke-width:4px}.jq-map-expanded{position:fixed;inset:10px;z-index:10000;overflow:auto;box-sizing:border-box;box-shadow:0 0 0 20px #183d4dcc;border:2px solid #7fa99a}.jq-map-expanded .jq-map{height:calc(100dvh - 200px);max-height:none;min-height:220px}.jq-map-expanded .jq-map-tools{position:sticky;bottom:0;background:#eaf4f7;padding:8px}.jq-map-expanded .jq-map-help{margin:8px}.jq-map{height:480px;max-height:65vh}@media(max-width:700px){.jq-map{height:390px;max-height:60vh}.jq-map-expanded .jq-map{height:calc(100dvh - 230px);max-height:none}.jq-map-tools button{font-size:14px;padding:8px 10px}}
+</style>
 </head>
 <body>
 <style>
@@ -6082,6 +6088,50 @@ body.dark-mode .learning-content .jq-app :is(.jq-feedback,.jq-hint){background:#
 <script>
 (function(root){
   'use strict';
+  var colors=['#8b95dc','#a398e4','#71b9d5','#78cbb6','#e4bb66','#eea788','#db97bd','#99be78'];
+  function html(data,options){
+    var o=options||{};
+    return '<div class="jq-map-wrap"><span class="jq-north">↑ 北</span><svg class="jq-map" viewBox="'+data.viewBox+'" aria-label="日本の都道府県の地図">'+data.prefectures.map(function(p){
+      var active=o.region==null||o.region<0||p.region===o.region,glow=p.id===o.target;
+      return '<g data-jq-pref="'+p.id+'" class="jq-pref '+(active?'':'is-muted ')+(glow?'is-target':'')+'" style="--pref:'+colors[p.region]+'"'+(active&&!o.static?' tabindex="0" role="button" aria-label="'+(o.hideNames?'地図の場所 '+p.id:p.name)+'"':' aria-hidden="true"')+'>'+p.paths.map(function(q){return '<path d="'+q.d+'" transform="'+q.transform+'"/>';}).join('')+'</g>';
+    }).join('')+'</svg><div class="jq-map-tools" aria-label="地図の大きさ"><button type="button" data-jq-focus>'+(o.target?'金色の場所を大きく':'この地方を見る')+'</button><button type="button" data-jq-zoom="in" aria-label="地図を拡大">＋ 拡大</button><button type="button" data-jq-zoom="out" aria-label="地図を縮小">− 縮小</button><button type="button" data-jq-whole>日本全体を見る</button><button type="button" data-jq-large aria-pressed="false">地図を大きな画面で</button></div><p class="jq-map-help">金色と太いふちが目印。大きな地図は、指やマウスで動かせるよ。</p></div>';
+  }
+  function attach(host,data,options){
+    var svg=host.querySelector('.jq-map');if(!svg)return;
+    var o=options||{},whole=data.viewBox.split(' ').map(Number),view=whole.slice(),wrap=svg.closest('.jq-map-wrap');
+    function show(v){view=v;svg.setAttribute('viewBox',v.join(' '));}
+    function box(node){
+      var b=node.getBBox(),m=svg.getScreenCTM().inverse().multiply(node.getScreenCTM());
+      var points=[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(function(p){var a=svg.createSVGPoint();a.x=p[0];a.y=p[1];return a.matrixTransform(m);});
+      var xs=points.map(function(p){return p.x;}),ys=points.map(function(p){return p.y;});
+      return {x:Math.min.apply(null,xs),y:Math.min.apply(null,ys),width:Math.max.apply(null,xs)-Math.min.apply(null,xs),height:Math.max.apply(null,ys)-Math.min.apply(null,ys)};
+    }
+    function focus(){
+      var nodes=o.target?Array.from(svg.querySelectorAll('[data-jq-pref="'+o.target+'"] path')):Array.from(svg.querySelectorAll('.jq-pref:not(.is-muted)'));
+      var boxes=nodes.map(box).filter(function(b){return b.width>0&&b.height>0;});if(!boxes.length)return show(whole.slice());
+      // The largest landmass keeps mainland Tokyo and Okinawa legible despite distant islands.
+      if(o.target)boxes=[boxes.sort(function(a,b){return b.width*b.height-a.width*a.height;})[0]];
+      var x=Math.min.apply(null,boxes.map(function(b){return b.x;})),y=Math.min.apply(null,boxes.map(function(b){return b.y;})),r=Math.max.apply(null,boxes.map(function(b){return b.x+b.width;})),bt=Math.max.apply(null,boxes.map(function(b){return b.y+b.height;}));
+      var w=Math.max(r-x,70),h=Math.max(bt-y,70),pad=o.target?0.65:0.12;
+      show([x+(r-x-w)/2-w*pad,y+(bt-y-h)/2-h*pad,w*(1+pad*2),h*(1+pad*2)]);
+    }
+    host.querySelector('[data-jq-focus]').onclick=focus;
+    host.querySelector('[data-jq-whole]').onclick=function(){show(whole.slice());};
+    host.querySelectorAll('[data-jq-zoom]').forEach(function(b){b.onclick=function(){var f=b.dataset.jqZoom==='in'?0.7:1/0.7,w=view[2]*f,h=view[3]*f;if(w<35||h<35||w>whole[2]*2||h>whole[3]*2)return;show([view[0]+(view[2]-w)/2,view[1]+(view[3]-h)/2,w,h]);};});
+    var large=host.querySelector('[data-jq-large]');large.onclick=function(){var expanded=wrap.classList.toggle('jq-map-expanded');large.setAttribute('aria-pressed',String(expanded));large.textContent=expanded?'大きな画面をとじる':'地図を大きな画面で';large.focus();};
+    wrap.addEventListener('keydown',function(e){if(e.key==='Escape'&&wrap.classList.contains('jq-map-expanded')){e.stopPropagation();large.click();}});
+    var drag=null,moved=false;
+    svg.addEventListener('pointerdown',function(e){if(e.button!==0||drag)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,view:view.slice(),matrix:svg.getScreenCTM().inverse()};moved=false;});
+    svg.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)<8&&!moved)return;if(!moved)svg.setPointerCapture(e.pointerId);moved=true;var m=drag.matrix;show([drag.view[0]-(m.a*dx+m.c*dy),drag.view[1]-(m.b*dx+m.d*dy),drag.view[2],drag.view[3]]);});
+    ['pointerup','pointercancel'].forEach(function(event){svg.addEventListener(event,function(e){if(drag&&e.pointerId===drag.id){if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId);drag=null;}});});
+    svg.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false;}},true);
+    if(o.target||o.region>=0)focus();
+  }
+  root.JapanMapView={html:html,attach:attach};
+})(typeof window!=='undefined'?window:globalThis);
+
+(function(root){
+  'use strict';
   var KEY='rihoko-japan-quest-v1';
   function copy(v){return JSON.parse(JSON.stringify(v));}
   function esc(v){return String(v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -6114,7 +6164,7 @@ body.dark-mode .learning-content .jq-app :is(.jq-feedback,.jq-hint){background:#
     function act(fn){try{fn();render();}catch(e){var el=host.querySelector('[data-jq-error]');if(el)el.textContent='保存できませんでした。'+e.message;}}
     function map(s){
       var play=screen==='play'&&s&&s.index<s.queue.length,locate=play&&s.mode==='place',target=play?s.queue[s.index]:selected;
-      return '<div class="jq-map-wrap"><span class="jq-north">↑ 北</span><svg class="jq-map" viewBox="'+data.viewBox+'" aria-label="日本の都道府県の地図">'+data.prefectures.map(function(p){var active=region<0||p.region===region,glow=(!locate||s.done||s.hint)&&p.id===target;return '<g data-jq-pref="'+p.id+'" class="jq-pref '+(active?'':'is-muted ')+(glow?'is-target':'')+'" style="--pref:'+colors[p.region]+'"'+(active?' tabindex="0" role="button" aria-label="'+(locate&&!s.hint&&!s.done?'地図の場所 '+p.id:p.name)+'"':' aria-hidden="true"')+'>'+p.paths.map(function(q){return '<path d="'+q.d+'" transform="'+q.transform+'"/>';}).join('')+'</g>';}).join('')+'</svg><button type="button" data-jq-whole>日本全体を見る</button></div>';
+      return root.JapanMapView.html(data,{region:region,target:(!locate||s.done||s.hint)?target:null,hideNames:play&&!s.done&&!s.hint});
     }
     function render(){
       var db=store.get(),s=db.session,active=s&&s.index<s.queue.length,score=Array.from(new Set(db.records.filter(function(r){return r.self;}).map(function(r){return r.id;}))).length;
@@ -6134,7 +6184,7 @@ body.dark-mode .learning-content .jq-app :is(.jq-feedback,.jq-hint){background:#
       host.querySelectorAll('[data-jq-answer]').forEach(function(b){b.onclick=function(){act(function(){store.answer(+b.dataset.jqAnswer);});};});
       var next=host.querySelector('[data-jq-next]');if(next)next.onclick=function(){act(function(){store.next();});};var hint=host.querySelector('[data-jq-hint]');if(hint)hint.onclick=function(){act(function(){store.hint();});};
       var pause=host.querySelector('[data-jq-pause]');if(pause)pause.onclick=function(){screen='closed';render();};var explore=host.querySelector('[data-jq-explore]');if(explore)explore.onclick=function(){screen='explore';render();};
-      var svg=host.querySelector('.jq-map');if(svg&&region>=0){var boxes=Array.from(svg.querySelectorAll('.jq-pref:not(.is-muted)')).map(function(g){return g.getBBox();});var x=Math.min.apply(null,boxes.map(function(b){return b.x;})),y=Math.min.apply(null,boxes.map(function(b){return b.y;})),r=Math.max.apply(null,boxes.map(function(b){return b.x+b.width;})),bt=Math.max.apply(null,boxes.map(function(b){return b.y+b.height;}));svg.setAttribute('viewBox',[x-28,y-28,r-x+56,bt-y+56].join(' '));}var whole=host.querySelector('[data-jq-whole]');if(whole)whole.onclick=function(){svg.setAttribute('viewBox',data.viewBox);};
+      root.JapanMapView.attach(host,data,{region:region,target:(!playing||s.mode==='name'||s.done||s.hint)?target.id:null});
     }
     render();
   }
@@ -6433,6 +6483,7 @@ body.dark-mode .learning-content .jq-app :is(.jq-feedback,.jq-hint){background:#
       host.querySelector('[data-growth-settings]').onsubmit=function(e){e.preventDefault();submit(false);};host.querySelector('[data-build-practice]').onclick=function(){submit(true);};
     }catch(e){host.innerHTML='<p role="alert">学習の設定を読み込めませんでした。記録はそのまま残しています。</p>';}
   }
+  api.getPacks=function(){return store.packs();};
   api.todayHtml=todayHtml;api.startToday=startToday;api.mount=mount;api.mountSettings=mountSettings;api.refreshGuide=refreshGuide;api.isWorking=function(){return !!selection;};api.shouldResume=function(){return !!(resume&&resume.active&&selection);};api.setActive=function(active){if(!active&&root.LessonAudio)root.LessonAudio.stop();remember(active&&!!selection);if(!active)document.body.classList.remove('app--lesson-active');};root.LearningContent=api;
   document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshGuide();});
   root.setInterval(function(){if(!document.hidden)refreshGuide();},60000);
@@ -7029,10 +7080,66 @@ window.ReviewPacks=[
 
 </script>
 <script>
+/* One saved question per day. No network calls or generated study records. */
+(function(root){
+  'use strict';
+  var KEY='rihoko-daily-detective-v1';
+  function copy(v){return JSON.parse(JSON.stringify(v));}
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function createStore(storage,random){
+    random=random||Math.random;var state={version:1,days:{}},error='';
+    try{var raw=storage.getItem(KEY);if(raw){var parsed=JSON.parse(raw);if(parsed.version!==1||!parsed.days||typeof parsed.days!=='object'||Array.isArray(parsed.days))throw Error();Object.keys(parsed.days).forEach(function(date){var d=parsed.days[date];if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!d||!['理科','社会','日本地図'].includes(d.kind)||!d.question||typeof d.question.question!=='string'||typeof d.done!=='boolean')throw Error();});state=parsed;}}catch(e){error='探偵クイズの前の記録を読めません。記録はそのまま残しています。おうちの人に伝えてね。';}
+    function get(date){return state.days[date]?copy(state.days[date]):null;}
+    function save(date,d){if(error)throw Error(error);var next=copy(state);next.days[date]=copy(d);storage.setItem(KEY,JSON.stringify(next));state=next;return get(date);}
+    function pick(a){return a[Math.min(a.length-1,Math.floor(random()*a.length))];}
+    function open(date,packs,map){
+      if(error)throw Error(error);if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('日付を確認してください。');if(get(date))return get(date);
+      var pools={'理科':[],'社会':[],'日本地図':[]};
+      packs.forEach(function(p){if(p.archived)return;p.lessons.forEach(function(l){if(!pools[l.subject])return;l.questions.forEach(function(q){pools[l.subject].push({id:p.id+'/'+p.revision+'/'+l.id+'/'+q.id,title:l.title,passage:l.passage||'',question:copy(q)});});});});
+      if(map)map.prefectures.forEach(function(p){pools['日本地図'].push({id:'japan/'+p.id,target:p.id,title:'金色の都道府県はどこ？',question:{question:'金色のところの名前を、一つえらぼう。',answer:p.name,explanation:map.regions[p.region]+'地方にあるよ。',hint:'読み方は「'+p.reading.slice(0,1)+'」から始まるよ。'}});});
+      var kinds=Object.keys(pools).filter(function(k){return pools[k].length;});if(!kinds.length)throw Error('教材を読み込めませんでした。');var kind=pick(kinds),seen=Object.values(state.days).map(function(d){return d.id;}),fresh=pools[kind].filter(function(d){return !seen.includes(d.id);}),entry=copy(pick(fresh.length?fresh:pools[kind]));
+      if(kind==='日本地図'){var target=map.prefectures.find(function(p){return p.id===entry.target;}),others=map.prefectures.filter(function(p){return p.region===target.region&&p.id!==target.id;});if(others.length<2)others=map.prefectures.filter(function(p){return p.id!==target.id;});var choices=[target];while(choices.length<3){var p=pick(others);choices.push(p);others=others.filter(function(x){return x.id!==p.id;});}for(var i=choices.length-1;i>0;i--){var j=Math.floor(random()*(i+1)),tmp=choices[i];choices[i]=choices[j];choices[j]=tmp;}entry.question.choices=choices.map(function(p){return p.name;});entry.question.correctChoice=choices.findIndex(function(p){return p.id===target.id;});}
+      return save(date,Object.assign(entry,{kind:kind,done:false,answer:'',drawing:[],paper:false,hintUsed:false,answerSeen:false,wrong:0}));
+    }
+    function update(date,patch){var d=get(date);if(!d)throw Error('問題を開き直してください。');return save(date,Object.assign(d,patch));}
+    function complete(date,rating){var d=get(date);if(!d||!d.answerSeen||!(d.answer.trim()||d.drawing.length||d.paper)||!['self','help','again'].includes(rating))throw Error('まず考えて、答え・解説をたしかめよう。');if(rating==='self'&&(d.hintUsed||(d.firstAttempt&&d.firstAttempt.correct===false)))throw Error('ヒントや解説でたしかめた記録を選ぼう。');if(d.done)return d;return update(date,{done:true,rating:rating,completedAt:new Date().toISOString()});}
+    return {get:get,open:open,update:update,complete:complete,error:function(){return error;}};
+  }
+  var api={createStore:createStore};if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
+  var store=createStore(root.localStorage),dialog=null;
+  api.item=function(date,today){var d=store.get(date);if(date!==today&&!d)return null;return {id:'daily-detective',title:'探偵クイズ',category:'その他',priority:2,minutes:3,done:!!(d&&d.done),isDetective:true};};
+  api.card=function(t,date,readOnly){return '<button type="button" class="todo-card daily-detective-card '+(t.done?'done':'')+'" '+(readOnly?'disabled':'data-daily-detective="'+esc(date)+'"')+'><span class="check" aria-hidden="true">'+(t.done?'✓':'')+'</span><span class="todo-body"><span class="todo-title">🔎 探偵クイズ</span><span class="todo-meta">'+(t.done?'チェック済み · 今日の1問を見る':'理科・社会・日本地図から、今日の1問')+'</span></span><span aria-hidden="true">→</span></button>';};
+  api.open=function(date,onDone){
+    if(dialog)return;var d;try{d=store.open(date,root.LearningContent.getPacks(),root.JapanMapData);}catch(e){root.alert(e.message);return;}
+    var opener=document.activeElement;dialog=document.createElement('dialog');dialog.className='daily-detective-dialog';dialog.setAttribute('aria-label','今日の探偵クイズ');document.body.appendChild(dialog);
+    function close(){var expanded=dialog.querySelector('.lc-drawing-expanded [data-expand]');if(expanded)expanded.click();dialog.close();dialog.remove();dialog=null;if(onDone)onDone();var button=document.querySelector('[data-daily-detective="'+date+'"]');if(button)button.focus();else if(opener&&opener.isConnected)opener.focus();}
+    dialog.addEventListener('cancel',function(e){e.preventDefault();close();});
+    function attempt(fn){try{fn();return true;}catch(e){dialog.querySelector('[data-dd-error]').textContent='保存できませんでした。'+e.message;return false;}}
+    function update(patch){return attempt(function(){d=store.update(date,patch);});}
+    function paint(){
+      var q=d.question;
+      dialog.innerHTML='<header><div><small>'+esc(date)+' · 今日の1問 · '+esc(d.kind)+'</small><h2>探偵クイズ</h2></div><button data-dd-close>今日はここまで</button></header><p role="alert" data-dd-error></p><h3>'+esc(d.title)+'</h3>'+(d.passage?'<p class="dd-passage">'+esc(d.passage)+'</p>':'')+'<p class="dd-prompt">'+esc(q.question)+'</p>'+(d.target?'<div class="jq-app dd-map">'+root.JapanMapView.html(root.JapanMapData,{target:d.target,hideNames:true,static:true})+'</div>':'')+(q.choices?'<div class="dd-choices">'+q.choices.map(function(c,i){return '<button data-dd-choice="'+i+'" aria-pressed="'+(d.answer===c)+'">'+esc(c)+'</button>';}).join('')+'</div>':'<div data-dd-drawing></div><details><summary>キーボードで答える</summary><textarea data-dd-answer rows="3" maxlength="6000" aria-label="自分の答え">'+esc(d.answer)+'</textarea></details><label class="dd-paper"><input type="checkbox" data-dd-paper '+(d.paper?'checked':'')+'> 紙に書いた・声で答えた</label>')+'<div class="dd-actions"><button data-dd-hint>小さなヒント</button><button data-dd-solution>答え・解説をたしかめる</button></div>'+(d.hintUsed?'<p class="dd-hint">'+esc(q.hint)+'</p>':'')+(d.answerSeen?(d.firstAttempt&&d.firstAttempt.correct!==null?'<p class="dd-check" role="status">'+(d.firstAttempt.correct?'○ 正解！':'最初の答えとは違ったね。解説でたしかめよう。')+'</p>':'')+'<section class="dd-solution"><b>答えの例</b><p>'+esc(q.answer)+'</p><p>'+esc(q.explanation)+'</p></section><p>答えとくらべて、どうだった？ まちがえても、ヒントを使っても大丈夫。</p><div class="dd-ratings"><button data-dd-rating="self" '+(d.hintUsed||(d.firstAttempt&&d.firstAttempt.correct===false)?'disabled':'')+'>自分でできた</button><button data-dd-rating="help">たしかめてわかった</button><button data-dd-rating="again">また練習したい</button></div>':'')+(d.done?'<p class="dd-done" role="status">✓ 今日の探偵クイズ、チェックできたね！</p><button data-dd-finish>きょうのToDoにもどる</button>':'')+'<p class="dd-note">答えとチェックはこの端末に保存します。ふり返りは自分で確認する記録です。</p>';
+      dialog.querySelector('[data-dd-close]').onclick=close;var finish=dialog.querySelector('[data-dd-finish]');if(finish)finish.onclick=close;
+      dialog.querySelectorAll('[data-dd-choice]').forEach(function(b){b.onclick=function(){if(update({answer:q.choices[+b.dataset.ddChoice]}))paint();};});
+      var answer=dialog.querySelector('[data-dd-answer]');if(answer)answer.oninput=function(){update({answer:answer.value});};
+      var paper=dialog.querySelector('[data-dd-paper]');if(paper)paper.onchange=function(){if(!update({paper:paper.checked}))paper.checked=d.paper;};
+      if(d.target)root.JapanMapView.attach(dialog,root.JapanMapData,{target:d.target});
+      var drawing=dialog.querySelector('[data-dd-drawing]');if(drawing&&root.LessonDrawing)root.LessonDrawing.mount(drawing,d.drawing,function(lines){if(!update({drawing:lines}))throw Error('筆跡を保存できませんでした。');});
+      dialog.querySelector('[data-dd-hint]').onclick=function(){if(update({hintUsed:true}))paint();};
+      dialog.querySelector('[data-dd-solution]').onclick=function(){if(!d.answer.trim()&&!d.drawing.length&&!d.paper){dialog.querySelector('[data-dd-error]').textContent='まず考えを残そう。紙や声で答えてもいいよ。';return;}var first=d.firstAttempt||{answer:d.answer,hintUsed:d.hintUsed,correct:q.choices&&Number.isInteger(q.correctChoice)?d.answer===q.choices[q.correctChoice]:null};if(update({answerSeen:true,firstAttempt:first}))paint();};
+      dialog.querySelectorAll('[data-dd-rating]').forEach(function(b){b.onclick=function(){if(attempt(function(){d=store.complete(date,b.dataset.ddRating);}))paint();};});
+    }
+    dialog.showModal();paint();dialog.querySelector('[data-dd-close]').focus();
+  };
+  root.DailyDetective=api;
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
+<script>
 (function(){
   "use strict";
 
-  var APP_VERSION = "2026.11.26.9";
+  var APP_VERSION = "2026.12.12.1";
 
   var STORAGE_KEY = "riho-study-state-v1";
   var state = {
@@ -7252,7 +7359,8 @@ window.ReviewPacks=[
         isRoutine: true, routineId: r.id, dailyLife: r.dailyLife, period: r.period, kind: r.kind
       };
     });
-    return fromTodos.concat(fromRoutines).sort(function(a,b){ return (a.priority||2)-(b.priority||2); });
+    var detective=window.DailyDetective&&DailyDetective.item(dateStr,todayStr());
+    return fromTodos.concat(fromRoutines,detective?[detective]:[]).sort(function(a,b){ return (a.priority||2)-(b.priority||2); });
   }
 
   /* ---------------- rendering ---------------- */
@@ -7460,7 +7568,8 @@ window.ReviewPacks=[
     return '<div id="voiceStudio"></div>';
   }
 
-  function renderTodoCard(t, readOnly){
+  function renderTodoCard(t, readOnly, date){
+    if(t.isDetective)return DailyDetective.card(t,typeof date==='string'?date:todayStr(),readOnly===true);
     var cat = CATS[t.category] || CATS["その他"];
     return '<div class="todo-card ' + (t.done?"done":"") + '" data-id="' + t.id + '">' +
       (readOnly===true ? '<span class="check" role="img" style="cursor:default" aria-label="'+(t.done?'完了':'未完了')+'">'+(t.done?'✓':'')+'</span>' :
@@ -8297,8 +8406,9 @@ window.ReviewPacks=[
     var readingToggle = document.getElementById("readingToggle");
     if (readingToggle) readingToggle.onchange = function(){ state.showReading = readingToggle.checked; saveAppearance(); };
     app.querySelectorAll("[data-focus-task]").forEach(function(b){
-      b.onclick = function(){ state.focusedTaskId = b.getAttribute("data-focus-task"); render(); };
+      b.onclick = function(){ var id=b.getAttribute('data-focus-task');if(id==='daily-detective'){DailyDetective.open(todayStr(),render);return;}state.focusedTaskId = id; render(); };
     });
+    app.querySelectorAll('[data-daily-detective]').forEach(function(b){b.onclick=function(){DailyDetective.open(b.getAttribute('data-daily-detective'),render);};});
     var gp = document.getElementById("gotoParent");
     if (gp) gp.onclick = toggleSettings;
     var colorToggle=document.getElementById('headerColorToggle');
@@ -8315,6 +8425,7 @@ window.ReviewPacks=[
     app.querySelectorAll("[data-toggle]").forEach(function(b){
       b.onclick = function(){
         var id = b.getAttribute("data-toggle");
+        if(id==='daily-detective'){DailyDetective.open(todayStr(),render);return;}
         if (id.indexOf("routine:") === 0) {
           toggleRoutineDone(id.slice(8), todayStr());
           return;
