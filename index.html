@@ -1809,6 +1809,103 @@ body.dark-mode .tt-switch-note,body.dark-mode .tt-empty,body.dark-mode .tt-table
 })(typeof window!=='undefined'?window:globalThis);
 
 </script>
+<style id="gootara-alien-style">
+.gootara-card,.gootara-dialog{--gt-ink:#654967;--gt-accent:#795691;--gt-paper:#fffaf2;box-sizing:border-box;color:var(--gt-ink);background:radial-gradient(ellipse at 16% 12%,#f8e5ec 0,transparent 55%),radial-gradient(ellipse at 88% 85%,#e8e9fa 0,transparent 60%),var(--gt-paper);border:1px solid #e5cfdc;font-family:inherit}
+.gootara-card{display:flex;align-items:center;gap:20px;padding:22px;margin:18px 0 24px;border-radius:26px;box-shadow:0 8px 26px #7657750c}
+.gootara-art{display:block;object-fit:contain;max-width:100%;height:auto;filter:drop-shadow(0 8px 7px #77587512)}
+.gootara-card .gootara-art{width:200px;flex:0 1 35%;min-width:0}
+.gootara-copy{flex:1;min-width:0}.gootara-eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;margin:0 0 10px;color:var(--gt-accent)}
+.gootara-card h2,.gootara-dialog h2{font-size:clamp(20px,3.5vw,28px);line-height:1.5;margin:0 0 12px;color:var(--gt-ink);text-wrap:balance}
+.gootara-copy>p,.gootara-dialog>p{line-height:1.8}.gootara-ticket{display:table;padding:5px 14px;border:1px dashed #cfae71;background:#fff3cb;color:#796238;border-radius:9px;font-size:13px;font-weight:700;margin:14px 0}
+.gootara-card button,.gootara-dialog button{font:inherit;cursor:pointer;min-height:44px;border-radius:24px;padding:10px 20px;border:1px solid #c9b3ce;background:#fffaf9;color:var(--gt-ink);font-weight:700}
+.gootara-card button:focus-visible,.gootara-dialog button:focus-visible{outline:3px solid #9265b3;outline-offset:4px}
+.gootara-copy .gootara-save-note{font-size:12px;margin-bottom:0}
+.gootara-dialog{position:fixed;width:min(490px,calc(100vw - 28px));max-height:calc(100dvh - 36px);overflow-y:auto;border-radius:30px;padding:28px 26px 22px;text-align:center;box-shadow:0 20px 90px #3e2f5140;margin:auto;animation:gootara-arrive .65s ease-out}
+.gootara-dialog::backdrop{background:#39324a70;backdrop-filter:blur(4px)}
+.gootara-dialog .gootara-art{width:255px;max-height:32dvh;margin:0 auto 12px;animation:gootara-float 3s ease-in-out 3}
+.gootara-dialog .gootara-close{position:absolute;right:12px;top:10px;width:44px;padding:0;font-size:26px;background:transparent;border:0}
+.gootara-stars{color:#ae8436;letter-spacing:8px;font-size:21px;margin:0 30px 10px;animation:gootara-twinkle 1.8s ease-in-out 3}
+.gootara-dialog .gootara-joke{font-size:13px;background:#ffffff8c;border-radius:16px;padding:10px;margin:16px 0;min-height:44px}
+.gootara-actions{display:grid;gap:10px}.gootara-dialog .gootara-primary{background:#795691;border-color:#795691;color:white;box-shadow:0 4px 0 #5f4177}.gootara-dialog .gootara-secondary{background:transparent;border:0;font-size:13px}
+.gootara-dialog .gootara-footnote{font-size:11px;margin:8px 0 0}.gootara-dialog .gootara-stretch{animation:gootara-stretch .8s ease-in-out}
+@keyframes gootara-arrive{from{opacity:0;transform:translateY(24px) rotate(-2deg)}to{opacity:1;transform:none}}
+@keyframes gootara-float{50%{transform:translateY(-7px) rotate(1deg)}}
+@keyframes gootara-twinkle{50%{opacity:.45;transform:scale(.94)}}
+@keyframes gootara-stretch{50%{transform:translateY(-7px) scale(.97,1.04) rotate(-3deg)}}
+body.dark-mode .gootara-card,body.dark-mode .gootara-dialog{--gt-ink:#f4e7f3;--gt-accent:#dcc3eb;--gt-paper:#282335;background:radial-gradient(ellipse at top left,#3c2c43,transparent 70%),var(--gt-paper);border-color:#61516d}
+body.dark-mode .gootara-card button,body.dark-mode .gootara-dialog button{background:#3f334d;color:#f4e7f3;border-color:#82708c}body.dark-mode .gootara-dialog .gootara-primary{background:#76568e}body.dark-mode .gootara-dialog .gootara-joke{background:#ffffff0c}body.dark-mode .gootara-stars{color:#edcf85}
+@media(max-width:520px){.gootara-card{flex-direction:column;gap:8px;text-align:center;padding:20px}.gootara-card .gootara-art{width:160px;flex:auto}.gootara-ticket{margin:14px auto}.gootara-dialog{padding:24px 18px 18px}.gootara-dialog h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.gootara-dialog,.gootara-dialog .gootara-art,.gootara-stars{animation:none!important;scroll-behavior:auto}}
+@media print{.gootara-card,.gootara-dialog{display:none!important}}
+
+</style>
+<script id="gootara-alien-module">
+(function(root){
+  'use strict';
+  var KEY='rihoko-gootara-seen-v1';
+  function progress(items){
+    var tasks=(items||[]).filter(function(t){return !t.dailyLife;});
+    var done=tasks.filter(function(t){return t.done===true;}).length;
+    return {total:tasks.length,done:done,complete:tasks.length>0&&done===tasks.length};
+  }
+  function createSeen(storage){
+    var memory={};
+    function read(){try{var value=JSON.parse(storage.getItem(KEY)||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{};}catch(e){return {};}}
+    return {
+      has:function(date){return !!(memory[date]||read()[date]);},
+      mark:function(date){memory[date]=true;try{var data=read();data[date]=true;var keys=Object.keys(data).filter(function(k){return /^\d{4}-\d{2}-\d{2}$/.test(k);}).sort().slice(-32),next={};keys.forEach(function(k){next[k]=true;});storage.setItem(KEY,JSON.stringify(next));return true;}catch(e){return false;}}
+    };
+  }
+  var api={progress:progress,createSeen:createSeen};
+  if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
+  var seen=createSeen(root.localStorage),getSnapshot=null,timer=null,dialog=null,dialogDate='',mountedDate='',saved=true;
+  function current(){var s=getSnapshot?getSnapshot():{};s.progress=progress(s.items);return s;}
+  function eligible(s){return s.active&&s.progress.complete;}
+  function art(){return '<img class="gootara-art" src="gootara-alien-v1.webp" width="360" height="330" alt="星のアンテナとパジャマ姿で、月のクッションを抱えて雲に寝そべるグータラ星人">';}
+  function card(s){return '<section class="gootara-card" aria-label="今日の学習、ぜんぶできた！">'+art()+'<div class="gootara-copy"><p class="gootara-eyebrow">グータラ星人が やってきた！</p><h2>もうグータラしてもいいよ！</h2><p>今日の勉強・課題、ぜんぶできたね。<br>ここからは、好きなことを楽しもう。</p><span class="gootara-ticket">☆ 自由時間、スタート！</span><button type="button" data-gootara-replay>グータラ星人に会う</button><p class="gootara-save-note" data-gootara-save role="status"></p></div></section>';}
+  function close(){
+    if(!dialog)return;
+    var old=dialog;dialog=null;dialogDate='';old.close();old.remove();
+    var replay=document.querySelector('[data-gootara-replay]');if(replay)replay.focus({preventScroll:true});
+  }
+  function otherDialog(){return document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]');}
+  function show(){
+    var s=current();if(!eligible(s)||dialog||document.hidden||otherDialog())return false;
+    var next=document.createElement('dialog');next.className='gootara-dialog';next.setAttribute('aria-labelledby','gootara-title');next.setAttribute('aria-describedby','gootara-message');
+    next.innerHTML='<button type="button" class="gootara-close" data-gootara-close aria-label="とじる">×</button><div class="gootara-stars" aria-hidden="true">✦　　☆　　✧</div><p class="gootara-eyebrow">グータラ星から、ふわっと到着</p>'+art()+'<h2 id="gootara-title">もうグータラしてもいいよ！</h2><p id="gootara-message">今日の勉強・課題、ぜんぶできたね。<br>よくがんばったね。ここからは自由時間！</p><p class="gootara-joke" aria-live="polite">わたしは、ひと足先にゴロゴロしてました。</p><div class="gootara-actions"><button type="button" class="gootara-primary" data-gootara-rest>のんびりする！</button><button type="button" class="gootara-secondary" data-gootara-joke>いっしょに、のび〜っ</button></div><p class="gootara-footnote">本を読んでも、遊んでも、ぼーっとしてもいいね。</p>';
+    document.body.appendChild(next);
+    try{next.showModal();}catch(e){next.remove();return false;}
+    dialog=next;dialogDate=s.date;saved=seen.mark(s.date);
+    next.querySelector('[data-gootara-close]').onclick=close;next.querySelector('[data-gootara-rest]').onclick=close;
+    next.addEventListener('cancel',function(e){e.preventDefault();close();});
+    var jokes=['のび〜〜っ。アンテナまで、のびちゃった！','本日の任務：クッションのふわふわ調査。','ゴロゴロの準備？ もうできてまーす。'],n=0;
+    next.querySelector('[data-gootara-joke]').onclick=function(){next.querySelector('.gootara-joke').textContent=jokes[n++%jokes.length];var img=next.querySelector('.gootara-art');img.classList.remove('gootara-stretch');void img.offsetWidth;img.classList.add('gootara-stretch');};
+    next.querySelector('[data-gootara-rest]').focus({preventScroll:true});
+    var note=document.querySelector('[data-gootara-save]');if(note&&!saved)note.textContent='登場の記録を保存できませんでした。開き直すと、また登場することがあります。';
+    return true;
+  }
+  function tick(){
+    if(!getSnapshot)return;
+    var s=current(),host=document.getElementById('gootaraHome');
+    if(dialog&&(!eligible(s)||dialogDate!==s.date))close();
+    if(host&&(!eligible(s)||mountedDate!==s.date)){host.innerHTML='';mountedDate='';}
+    if(host&&eligible(s)&&!host.firstElementChild){host.innerHTML=card(s);mountedDate=s.date;host.querySelector('[data-gootara-replay]').onclick=show;}
+    if(host&&eligible(s)&&!seen.has(s.date))show();
+  }
+  api.mount=function(snapshot){
+    getSnapshot=snapshot;
+    // Defer so the existing level-up celebration gets priority; never stack dialogs.
+    if(timer)clearTimeout(timer);timer=setTimeout(tick,500);
+    var s=current(),host=document.getElementById('gootaraHome');
+    if(dialog&&(!eligible(s)||dialogDate!==s.date))close();
+    if(host){host.innerHTML=eligible(s)?card(s):'';mountedDate=s.date;var replay=host.querySelector('[data-gootara-replay]');if(replay)replay.onclick=show;}
+  };
+  setInterval(tick,1000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)tick();});
+  root.GootaraAlien=api;
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
 </head>
 <body>
 <style>
@@ -7415,7 +7512,7 @@ window.ReviewPacks=[
 (function(){
   "use strict";
 
-  var APP_VERSION = "2026.12.12.3";
+  var APP_VERSION = "2026.12.12.4";
 
   var STORAGE_KEY = "riho-study-state-v1";
   var state = {
@@ -7721,6 +7818,9 @@ window.ReviewPacks=[
     app.innerHTML = isParent ? renderParent() : renderChild();
     bindEvents();
     if(window.HomeCompanion) HomeCompanion.mount(function(){return normalEvents();});
+    if(window.GootaraAlien) GootaraAlien.mount(function(){return {
+      date:todayStr(),active:state.view==='home'&&(!state.historyDate||state.historyDate===todayStr()),items:combinedItemsForDate(todayStr())
+    };});
     if(window.SchoolTimetable) SchoolTimetable.mount(document.getElementById('schoolTimetable'),{
       storage:localStorage,getRecords:function(){return state.events;},saveRecord:saveSchoolWeek,syncStatus:syncStatusText
     });
@@ -7801,7 +7901,8 @@ window.ReviewPacks=[
     var html = '<div class="greeting"><p class="hello">' + greetingWord() + '</p>' +
       '<p class="date">' + fmtDateLong(today) + '</p></div>';
 
-    html += '<div id="homeCompanion"></div>';
+    var gootaraComplete=window.GootaraAlien&&GootaraAlien.progress(todays).complete;
+    html += gootaraComplete ? '<div id="gootaraHome"></div>' : '<div id="homeCompanion"></div>';
     html += dayNavigation(today);
     var completed = todays.filter(function(t){ return t.done; }).length;
     var pending = todays.filter(function(t){ return !t.done; });
@@ -7813,7 +7914,7 @@ window.ReviewPacks=[
     var selected = pending.find(function(t){ return t.id === state.focusedTaskId; });
     var first = selected || pending[0];
     var questLabel = state.childTheme === "gentle" ? "きょうのクエスト" : "きょうの学習";
-    if(todays.length){
+    if(todays.length && !gootaraComplete){
     html += '<section class="daily-hero" aria-label="きょうの進みぐあい"><div class="hero-eyebrow">' + questLabel + '</div>';
     if (first) {
       html += '<h2>' + (selected ? 'いまは、これに集中しよう' : 'ひとつずつ、できるをふやそう') + '</h2>' +
