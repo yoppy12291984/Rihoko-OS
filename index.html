@@ -1856,12 +1856,30 @@ body.dark-mode .gootara-card button,body.dark-mode .gootara-dialog button{backgr
       mark:function(date){memory[date]=true;try{var data=read();data[date]=true;var keys=Object.keys(data).filter(function(k){return /^\d{4}-\d{2}-\d{2}$/.test(k);}).sort().slice(-32),next={};keys.forEach(function(k){next[k]=true;});storage.setItem(KEY,JSON.stringify(next));return true;}catch(e){return false;}}
     };
   }
-  var api={progress:progress,createSeen:createSeen};
+  var looks=[
+    {src:'gootara-alien-v1.webp',alt:'月のクッションを抱えて雲に寝そべるグータラ星人'},
+    {src:'gootara-star-v1.webp',alt:'三つ編みで星の椅子にくつろぐグータラ星人'},
+    {src:'gootara-bed-v1.webp',alt:'ベッドでにっこり休むグータラ星人'}
+  ];
+  function createLooks(storage,random){
+    random=random||Math.random;var last=null;
+    try{var data=JSON.parse(storage.getItem('rihoko-gootara-look-v1')||'null');if(data&&Number.isInteger(data.index)&&data.index>=0&&data.index<looks.length&&typeof data.date==='string')last=data;}catch(e){}
+    return function(date,renew){
+      if(!last||last.date!==date||renew){
+        var pool=looks.map(function(_,i){return i;}).filter(function(i){return !last||i!==last.index;});
+        last={date:date,index:pool[Math.min(pool.length-1,Math.max(0,Math.floor(random()*pool.length)))]};
+        try{storage.setItem('rihoko-gootara-look-v1',JSON.stringify(last));}catch(e){}
+      }
+      return looks[last.index];
+    };
+  }
+  var api={progress:progress,createSeen:createSeen,createLooks:createLooks,looks:looks};
   if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
   var seen=createSeen(root.localStorage),getSnapshot=null,timer=null,dialog=null,dialogDate='',mountedDate='',saved=true;
+  var chooseLook=createLooks(root.localStorage);
   function current(){var s=getSnapshot?getSnapshot():{};s.progress=progress(s.items);return s;}
   function eligible(s){return s.active&&s.progress.complete;}
-  function art(){return '<img class="gootara-art" src="gootara-alien-v1.webp" width="360" height="330" alt="星のアンテナとパジャマ姿で、月のクッションを抱えて雲に寝そべるグータラ星人">';}
+  function art(){var look=chooseLook(current().date);return '<img class="gootara-art" src="'+look.src+'" width="360" height="330" alt="'+look.alt+'">';}
   function card(s){return '<section class="gootara-card" aria-label="今日の学習、ぜんぶできた！">'+art()+'<div class="gootara-copy"><p class="gootara-eyebrow">グータラ星人が やってきた！</p><h2>もうグータラしてもいいよ！</h2><p>今日の勉強・課題、ぜんぶできたね。<br>ここからは、好きなことを楽しもう。</p><span class="gootara-ticket">☆ 自由時間、スタート！</span><button type="button" data-gootara-replay>グータラ星人に会う</button><p class="gootara-save-note" data-gootara-save role="status"></p></div></section>';}
   function close(){
     if(!dialog)return;
@@ -1871,6 +1889,8 @@ body.dark-mode .gootara-card button,body.dark-mode .gootara-dialog button{backgr
   function otherDialog(){return document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]');}
   function show(){
     var s=current();if(!eligible(s)||dialog||document.hidden||otherDialog())return false;
+    var look=chooseLook(s.date,seen.has(s.date));
+    var homeImage=document.querySelector('#gootaraHome .gootara-art');if(homeImage){homeImage.src=look.src;homeImage.alt=look.alt;}
     var next=document.createElement('dialog');next.className='gootara-dialog';next.setAttribute('aria-labelledby','gootara-title');next.setAttribute('aria-describedby','gootara-message');
     next.innerHTML='<button type="button" class="gootara-close" data-gootara-close aria-label="とじる">×</button><div class="gootara-stars" aria-hidden="true">✦　　☆　　✧</div><p class="gootara-eyebrow">グータラ星から、ふわっと到着</p>'+art()+'<h2 id="gootara-title">もうグータラしてもいいよ！</h2><p id="gootara-message">今日の勉強・課題、ぜんぶできたね。<br>よくがんばったね。ここからは自由時間！</p><p class="gootara-joke" aria-live="polite">わたしは、ひと足先にゴロゴロしてました。</p><div class="gootara-actions"><button type="button" class="gootara-primary" data-gootara-rest>のんびりする！</button><button type="button" class="gootara-secondary" data-gootara-joke>いっしょに、のび〜っ</button></div><p class="gootara-footnote">本を読んでも、遊んでも、ぼーっとしてもいいね。</p>';
     document.body.appendChild(next);
@@ -7512,7 +7532,7 @@ window.ReviewPacks=[
 (function(){
   "use strict";
 
-  var APP_VERSION = "2026.12.12.4";
+  var APP_VERSION = "2026.12.12.5";
 
   var STORAGE_KEY = "riho-study-state-v1";
   var state = {
