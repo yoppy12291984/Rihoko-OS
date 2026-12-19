@@ -1926,6 +1926,83 @@ body.dark-mode .gootara-card button,body.dark-mode .gootara-dialog button{backgr
 })(typeof window!=='undefined'?window:globalThis);
 
 </script>
+<style id="family-plan-style">
+.fp-admin{border:1px solid var(--line,#dce6e4);border-radius:24px;background:var(--card,#fff);padding:24px;margin:20px 0}.fp-admin header{border-bottom:1px solid var(--line,#dce6e4);padding-bottom:16px;margin-bottom:16px}.fp-admin h2{font-size:22px;line-height:1.5}.fp-eyebrow{font-size:11px;letter-spacing:.13em;font-weight:800;color:#4d847b;margin:0 0 8px}.fp-admin label{display:block;margin:12px 0;font-size:14px;font-weight:600}.fp-admin input:not([type=checkbox]),.fp-admin select,.fp-admin textarea{display:block;box-sizing:border-box;width:100%;font:inherit;padding:11px;border:1px solid #b9ccc6;border-radius:10px;background:var(--card,#fff);color:inherit;margin-top:6px}.fp-admin textarea{resize:vertical}.fp-admin input[type=checkbox]{width:18px;height:18px;vertical-align:middle}.fp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fp-days{display:flex;flex-wrap:wrap;gap:14px}.fp-days label{display:flex;gap:6px;align-items:center}.fp-admin fieldset{border:1px solid var(--line,#dce6e4);border-radius:12px}.fp-admin [hidden]{display:none!important}.fp-admin button,.fp-child-card button{font:inherit;cursor:pointer;min-height:44px;padding:10px 16px;border:1px solid #b7cec7;border-radius:12px;color:inherit;background:var(--card,#fff)}.fp-admin button:hover,.fp-child-card button:hover{background:#dcefe955}.fp-admin button:focus-visible,.fp-child-card button:focus-visible{outline:3px solid #5fa79c;outline-offset:3px}.fp-admin [data-fp-apply],.fp-admin [data-fp-new]{background:#2f756a;color:#fff;border-color:#2f756a}.fp-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.fp-import{margin:20px 0}.fp-import summary,.fp-child-card summary{cursor:pointer;min-height:44px;padding:10px 0;box-sizing:border-box}.fp-preview{padding:18px;background:#d8eee64d;border:2px solid #79a89b;border-radius:16px;margin:20px 0}.fp-item{overflow-wrap:anywhere;margin:12px 0}.fp-item h3{margin:6px 0;font-size:17px}.fp-item p{white-space:pre-wrap;line-height:1.7}.fp-kind{font-size:12px;font-weight:700;color:#547e74}.fp-meta{font-size:12px;line-height:1.7;opacity:.85}.fp-record{border-top:1px solid var(--line,#dce6e4);padding:14px 0}.fp-error{color:#a63d49;white-space:pre-wrap}.fp-success{color:#327466;white-space:pre-wrap}.fp-status{font-size:13px}.fp-home{margin:22px 0}.fp-child-card{background:#fffaf0;border:1px solid #e8dfc9;border-radius:20px;padding:20px;margin:12px 0;color:#514b3e;overflow-wrap:anywhere}.fp-child-card h2{font-size:20px;line-height:1.65;margin:8px 0}.fp-child-card p{line-height:1.85;white-space:pre-wrap}.fp-child-card details{background:#ffffffa8;border-radius:12px;padding:0 12px;margin:12px 0}.fp-child-card button{font-size:12px;background:transparent}.fp-child-card .fp-kind{color:#8c7044}.fp-child-card details p{padding-bottom:14px}.dark-mode .fp-child-card{background:#2a2b2c;color:#efeadf;border-color:#555044}.dark-mode .fp-child-card details{background:#ffffff0b}.dark-mode .fp-admin{background:#1b2229;color:#e5e9ed}.dark-mode .fp-admin input:not([type=checkbox]),.dark-mode .fp-admin select,.dark-mode .fp-admin textarea,.dark-mode .fp-admin button{background:#28343d;color:#edf1f5}.dark-mode .fp-kind,.dark-mode .fp-eyebrow,.dark-mode .fp-success{color:#9ec8b5}.dark-mode .fp-error{color:#f1a7ac}.fp-admin button:disabled{opacity:.5;cursor:default}@media(max-width:520px){.fp-admin{padding:16px}.fp-grid{grid-template-columns:1fr}.fp-admin h2{font-size:20px}}@media print{.fp-admin,.fp-home{display:none}}
+
+</style>
+<script id="family-plan-module">
+/* Private family plans; chat content is stored only in authenticated family records. */
+(function(root){
+ 'use strict';
+ var KIND='family-plan-v1',PREFIX='family-plan:',FORMAT='rihoko-family-plan',DAY=86400000;
+ var TYPES={task:'勉強のToDo',life:'生活チェック',message:'ひとこと',review:'ちょこっと復習'},WEEK=['日','月','火','水','木','金','土'];
+ function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+ function dateOK(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;}
+ function today(now){return new Date((now==null?Date.now():Number(now))+9*3600000).toISOString().slice(0,10);}
+ function addDays(d,n){return new Date(Date.parse(d+'T00:00:00Z')+n*DAY).toISOString().slice(0,10);}
+ function nextMonth(d){var x=new Date(d+'T00:00:00Z'),day=x.getUTCDate();x.setUTCDate(1);x.setUTCMonth(x.getUTCMonth()+2);x.setUTCDate(0);x.setUTCDate(Math.min(day,x.getUTCDate()));return x.toISOString().slice(0,10);}
+ function text(v,max,required){if(typeof v!=='string'||v.length>max||(required&&!v.trim()))throw Error('内容が空か長すぎます。');return v.trim();}
+ function dates(v){if(!Array.isArray(v)||v.length>366||v.some(function(d){return !dateOK(d);}))throw Error('日付一覧を確認してください。');return Array.from(new Set(v)).sort();}
+ function validateItem(p){
+  if(!p||typeof p!=='object'||!['task','life','message','review'].includes(p.type)||typeof p.id!=='string'||!/^[-a-zA-Z0-9_]{1,80}$/.test(p.id))throw Error('種類・登録IDを確認してください。');
+  if(!Number.isInteger(p.revision)||p.revision<1||p.revision>100000)throw Error('版番号は1以上の整数が必要です。');
+  var s=p.schedule;if(!s||!dateOK(s.start)||!['dates','weekdays','interval'].includes(s.mode)||(s.end&&!dateOK(s.end))||(s.end&&s.end<s.start))throw Error('開始日・終了日・頻度を確認してください。');
+  var schedule={start:s.start,end:s.end||'',mode:s.mode,skipDates:dates(s.skipDates||[])};
+  if(s.mode==='dates'){schedule.dates=dates(s.dates);if(!schedule.dates.length||schedule.dates.some(function(d){return d<s.start||(s.end&&d>s.end);}))throw Error('指定日を期間内で1日以上選んでください。');}
+  if(s.mode==='weekdays'){if(!Array.isArray(s.weekdays)||!s.weekdays.length||s.weekdays.some(function(d){return !Number.isInteger(d)||d<0||d>6;}))throw Error('曜日を1つ以上選んでください。');schedule.weekdays=Array.from(new Set(s.weekdays)).sort();}
+  if(s.mode==='interval'){if(!Number.isInteger(s.everyDays)||s.everyDays<1||s.everyDays>365)throw Error('間隔は1〜365日です。');schedule.everyDays=s.everyDays;}
+  if(['message','review'].includes(p.type)&&!schedule.end)throw Error('ひとこと・復習には終了日を設定してください。');
+  if(p.paused!=null&&typeof p.paused!=='boolean')throw Error('停止の指定を確認してください。');
+  return {id:p.id,revision:p.revision,type:p.type,title:text(p.title,120,true),body:text(p.body||'',600,false),answer:text(p.answer||'',600,p.type==='review'),category:['国語','算数','理科','社会','英語','その他'].includes(p.category)?p.category:'その他',period:['morning','afternoon','evening','anytime'].includes(p.period)?p.period:'anytime',paused:!!p.paused,schedule:schedule};
+ }
+ function validate(raw){if(typeof raw==='string'&&raw.length>150000)throw Error('登録データが大きすぎます。');var p=typeof raw==='string'?JSON.parse(raw):raw;if(!p||p.format!==FORMAT||p.version!==1||!Array.isArray(p.items)||!p.items.length||p.items.length>100)throw Error('登録データの形式を確認してください。');var ids=new Set();return p.items.map(function(x){var n=validateItem(x);if(ids.has(n.id))throw Error('同じ登録IDが重複しています。');ids.add(n.id);return n;});}
+ function isRecord(r){return !!r&&(r.kind===KIND||String(r.id||'').startsWith(PREFIX));}
+ function record(p){p=validateItem(p);return {id:PREFIX+p.id,kind:KIND,plan:p};}
+ function read(records){var items=[],errors=0;(records||[]).filter(isRecord).forEach(function(r){try{var p=validateItem(r.plan);if(r.id!==PREFIX+p.id)throw Error();items.push(p);}catch(e){errors++;}});return {items:items,errors:errors};}
+ function occurs(p,date){var s=p.schedule;if(!dateOK(date)||p.paused||date<s.start||(s.end&&date>s.end)||s.skipDates.includes(date))return false;if(s.mode==='dates')return s.dates.includes(date);if(s.mode==='weekdays')return s.weekdays.includes(new Date(date+'T00:00:00Z').getUTCDay());return Math.round((Date.parse(date+'T00:00:00Z')-Date.parse(s.start+'T00:00:00Z'))/DAY)%s.everyDays===0;}
+ function tasks(records,date,done){return read(records).items.filter(function(p){return ['task','life'].includes(p.type)&&occurs(p,date);}).map(function(p){var id=PREFIX+p.id;return {id:'routine:'+id,routineId:id,isRoutine:true,title:p.title,category:p.category,dailyLife:p.type==='life',period:p.period,priority:2,done:!!done[id+'|'+date],familyPlan:true};});}
+ function same(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+ function fingerprint(p){return JSON.stringify([p.type,p.title,p.period,p.schedule]);}
+ function prepare(raw,records){var incoming=validate(raw),current=read(records);if(current.errors)throw Error('読めない登録があるため保存を停止しました。元の登録を確認してください。');var changes=[],unchanged=0;
+  incoming.forEach(function(p){var old=current.items.find(function(x){return x.id===p.id;});if(old&&same(old,p)){unchanged++;return;}if(old&&p.revision!==old.revision+1)throw Error('「'+p.title+'」は更新されています。現在の版 '+old.revision+' を読み直してください。');if(!old&&p.revision!==1)throw Error('新しい登録の版番号は1です。');changes.push({before:old||null,item:p});});
+  var merged=current.items.filter(function(p){return !incoming.some(function(n){return n.id===p.id;});}).concat(incoming),prints=new Set();merged.filter(function(p){return !p.paused;}).forEach(function(p){var f=fingerprint(p);if(prints.has(f))throw Error('同じ内容・日程の登録があります。新規追加せず既存の登録を変更してください。');prints.add(f);});
+  return {changes:changes,unchanged:unchanged,items:incoming};
+ }
+ function summary(p){var s=p.schedule,f=s.mode==='dates'?s.dates.join('・'):s.mode==='weekdays'?'毎週 '+s.weekdays.map(function(d){return WEEK[d];}).join('・')+'曜日':s.everyDays===1?'毎日':s.everyDays+'日に1回（開始日から）';return f+' ／ '+s.start+' 〜 '+(s.end||'終了日なし')+(s.skipDates.length?' ／ 除外 '+s.skipDates.join('・'):'');}
+ function status(p,d){if(p.paused)return '停止中';if(p.schedule.end&&d>p.schedule.end)return '終了';if(d<p.schedule.start)return '開始前';return '表示期間中';}
+ function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+ function cards(records,date){return read(records).items.filter(function(p){return ['message','review'].includes(p.type)&&occurs(p,date);}).sort(function(a,b){return hash(date+a.id)-hash(date+b.id)||a.id.localeCompare(b.id);}).slice(0,3);}
+ function createHistory(storage){var memory={};function readData(){try{var d=JSON.parse(storage.getItem('rihoko-family-plan-view-v1')||'{}');return d&&typeof d==='object'&&!Array.isArray(d)?d:{};}catch(e){return {};}}return {closed:function(d,id){var row=readData()[d];return !!(memory[d+'|'+id]||(Array.isArray(row)&&row.includes(id)));},close:function(d,id){memory[d+'|'+id]=true;var data=readData();data[d]=Array.from(new Set((Array.isArray(data[d])?data[d]:[]).concat(id)));var next={};Object.keys(data).filter(dateOK).sort().slice(-35).forEach(function(k){next[k]=data[k];});try{storage.setItem('rihoko-family-plan-view-v1',JSON.stringify(next));return true;}catch(e){return false;}}};}
+ var api={today:today,nextMonth:nextMonth,validate:validate,validateItem:validateItem,isRecord:isRecord,record:record,read:read,occurs:occurs,tasks:tasks,prepare:prepare,summary:summary,cards:cards,createHistory:createHistory};
+ if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
+ var options=null,history=createHistory(root.localStorage),ui={draft:null,raw:'',preview:null,message:'',error:'',date:today()},homeSignature='',homeDay='';
+ function pack(items){return JSON.stringify({format:FORMAT,version:1,items:items},null,2);}
+ function itemHTML(p){return '<article class="fp-item"><span class="fp-kind">'+TYPES[p.type]+'</span><h3>'+esc(p.title)+'</h3>'+(p.body?'<p>'+esc(p.body).replace(/\n/g,'<br>')+'</p>':'')+(p.answer?'<p>答え・解説：'+esc(p.answer)+'</p>':'')+'<p class="fp-meta">'+esc(summary(p))+'</p></article>';}
+ function input(label,name,value,type){return '<label>'+label+'<input name="'+name+'" type="'+(type||'text')+'" value="'+esc(value||'')+'" '+(type==='date'?'':'maxlength="120"')+'></label>';}
+ function formHTML(p){var s=p.schedule;return '<form data-fp-form><h3>'+ (p.revision>1?'登録内容を変更':'新しく登録')+'</h3><label>種類<select name="type">'+Object.keys(TYPES).map(function(t){return '<option value="'+t+'" '+(p.type===t?'selected':'')+'>'+TYPES[t]+'</option>';}).join('')+'</select></label>'+input('表示する言葉・課題','title',p.title)+'<label>補足のメッセージ<textarea name="body" maxlength="600" rows="3">'+esc(p.body)+'</textarea></label><label>復習の答え・解説（復習カードのみ必須）<textarea name="answer" maxlength="600" rows="3">'+esc(p.answer)+'</textarea></label><div class="fp-grid">'+input('開始日','start',s.start,'date')+input('終了日（この日まで表示）','end',s.end,'date')+'</div><p class="fp-meta">ひとこと・復習には終了日が必要です。</p><label>頻度<select name="mode">'+[['weekdays','曜日を指定'],['dates','日付をいくつか指定'],['interval','何日かおき']].map(function(x){return '<option value="'+x[0]+'" '+(s.mode===x[0]?'selected':'')+'>'+x[1]+'</option>';}).join('')+'</select></label><fieldset data-fp-mode="weekdays"><legend>曜日</legend><div class="fp-days">'+WEEK.map(function(w,i){return '<label><input name="weekday" type="checkbox" value="'+i+'" '+((s.weekdays||[]).includes(i)?'checked':'')+'>'+w+'</label>';}).join('')+'</div></fieldset><label data-fp-mode="dates">日付（1行に1日、YYYY-MM-DD）<textarea name="dates" rows="3">'+esc((s.dates||[]).join('\n'))+'</textarea></label><label data-fp-mode="interval">何日おきに表示する？<input name="everyDays" type="number" min="1" max="365" value="'+(s.everyDays||3)+'"></label><label>表示しない日（1行に1日）<textarea name="skipDates" rows="2">'+esc(s.skipDates.join('\n'))+'</textarea></label><div class="fp-grid"><label>教科<select name="category">'+['その他','国語','算数','理科','社会','英語'].map(function(c){return '<option '+(p.category===c?'selected':'')+'>'+c+'</option>';}).join('')+'</select></label><label>生活チェックのタイミング<select name="period">'+[['anytime','いつでも'],['morning','あさ'],['afternoon','かえってから'],['evening','よる']].map(function(x){return '<option value="'+x[0]+'" '+(p.period===x[0]?'selected':'')+'>'+x[1]+'</option>';}).join('')+'</select></label></div><label><input name="paused" type="checkbox" '+(p.paused?'checked':'')+'> 表示を停止する</label><div class="fp-actions"><button type="submit">登録内容を確認する</button><button type="button" data-fp-cancel>編集をやめる</button></div></form>';}
+ function renderAdmin(){var host=document.getElementById('familyPlanAdmin');if(!host||!options)return;var data=read(options.getRecords());
+  host.innerHTML='<section class="fp-admin"><header><span class="fp-eyebrow">FAMILY NOTES</span><h2>チャットから届く、やること・ひとこと</h2><p>日付や曜日、伝えたい言葉をチャットで頼むと、ここに登録して家族で共有できます。</p></header><p class="fp-status" data-fp-sync role="status">'+esc(options.syncStatus())+'</p><p class="fp-success" role="status">'+esc(ui.message)+'</p><p class="fp-error" role="alert">'+esc(ui.error||(data.errors?'読み込めない登録があります。元の登録を確認してください。':''))+'</p><button type="button" data-fp-new>＋ やること・ひとことを作る</button><p class="fp-meta">ひとこと・復習は1日に最大3枚。予定日が重なると表示されないカードもあるため、曜日を分けると確実です。閉じたカードはこの端末ではその日お休み。課題の完了条件には入りません。</p>'+(ui.draft?formHTML(ui.draft):'')+'<details class="fp-import"><summary>チャットからの登録データ</summary><p>この欄への入力と登録はこちらで行います。iPadで取り込む必要はありません。</p><label>登録データ<textarea data-fp-json rows="5" spellcheck="false">'+esc(ui.raw)+'</textarea></label><button type="button" data-fp-preview>内容を確認する</button></details>'+(ui.preview?'<section class="fp-preview"><h3>この内容を家族に共有します</h3>'+ui.preview.changes.map(function(c){return '<p class="fp-kind">'+(c.before?'変更':'新規')+'</p>'+itemHTML(c.item);}).join('')+'<p>変更なし '+ui.preview.unchanged+'件</p><button type="button" data-fp-apply '+(!ui.preview.changes.length?'disabled':'')+'>この内容で登録・共有する</button><button type="button" data-fp-discard>確認をやめる</button></section>':'')+'<h3>指定日の表示を確認</h3><label>確認する日<input type="date" data-fp-date value="'+esc(ui.date)+'"></label><div class="fp-day-preview">'+data.items.filter(function(p){return ['task','life'].includes(p.type)&&occurs(p,ui.date);}).concat(cards(options.getRecords(),ui.date)).map(itemHTML).join('')+'</div><h3>登録済み '+data.items.length+'件</h3><p class="fp-meta">変更・停止しても、これまでの完了チェックは消えません。日程の変更は過去の日付表示にも反映されます。</p>'+data.items.map(function(p){return '<div class="fp-record">'+itemHTML(p)+'<p class="fp-meta">'+status(p,today())+' ／ ID: '+esc(p.id)+' ／ 版 '+p.revision+'</p><div class="fp-actions"><button type="button" data-fp-edit="'+esc(p.id)+'">変更する</button><button type="button" data-fp-pause="'+esc(p.id)+'">'+(p.paused?'再開する':'停止する')+'</button></div></div>';}).join('')+(!data.items.length?'<p>まだ登録はありません。今あるToDoや習慣は、そのまま使えます。</p>':'')+'</section>';
+  var raw=host.querySelector('[data-fp-json]');raw.oninput=function(){ui.raw=raw.value;ui.preview=null;var preview=host.querySelector('.fp-preview');if(preview)preview.remove();};
+  host.querySelector('[data-fp-new]').onclick=function(){ui.draft={id:'note-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),revision:1,type:'task',title:'',body:'',answer:'',category:'その他',period:'anytime',paused:false,schedule:{start:today(),end:nextMonth(today()),mode:'weekdays',weekdays:[1,2,3,4,5],skipDates:[]}};ui.preview=null;ui.error='';renderAdmin();};
+  host.querySelector('[data-fp-preview]').onclick=function(){try{ui.raw=raw.value;ui.preview=prepare(ui.raw,options.getRecords());ui.error='';}catch(e){ui.preview=null;ui.error=e.message;}renderAdmin();if(ui.preview)host.querySelector('.fp-preview').scrollIntoView({block:'nearest'});};
+  var date=host.querySelector('[data-fp-date]');date.onchange=function(){if(dateOK(date.value)){ui.date=date.value;renderAdmin();}};
+  host.querySelectorAll('[data-fp-edit]').forEach(function(b){b.onclick=function(){var p=read(options.getRecords()).items.find(function(p){return p.id===b.dataset.fpEdit;});ui.draft=JSON.parse(JSON.stringify(p));ui.draft.revision++;ui.preview=null;ui.error='';renderAdmin();host.querySelector('[name="title"]').focus();};});
+  host.querySelectorAll('[data-fp-pause]').forEach(function(b){b.onclick=function(){var p=read(options.getRecords()).items.find(function(p){return p.id===b.dataset.fpPause;});p.paused=!p.paused;p.revision++;ui.raw=pack([p]);try{ui.preview=prepare(ui.raw,options.getRecords());ui.error='';}catch(e){ui.error=e.message;}renderAdmin();};});
+  var form=host.querySelector('[data-fp-form]');if(form){var updateMode=function(){host.querySelectorAll('[data-fp-mode]').forEach(function(n){n.hidden=n.dataset.fpMode!==form.elements.mode.value;});};updateMode();form.elements.mode.onchange=updateMode;form.oninput=function(){ui.preview=null;var old=host.querySelector('.fp-preview');if(old)old.remove();};form.onsubmit=function(e){e.preventDefault();var f=form.elements,p=Object.assign({},ui.draft,{type:f.type.value,title:f.title.value,body:f.body.value,answer:f.answer.value,category:f.category.value,period:f.period.value,paused:f.paused.checked,schedule:{start:f.start.value,end:f.end.value,mode:f.mode.value,weekdays:Array.from(form.querySelectorAll('[name="weekday"]:checked')).map(function(x){return +x.value;}),dates:f.dates.value.split(/\s+/).filter(Boolean),everyDays:Number(f.everyDays.value),skipDates:f.skipDates.value.split(/\s+/).filter(Boolean)}});ui.draft=p;ui.raw=pack([p]);try{ui.preview=prepare(ui.raw,options.getRecords());ui.error='';}catch(err){ui.preview=null;ui.error=err.message;}renderAdmin();};host.querySelector('[data-fp-cancel]').onclick=function(){ui.draft=null;ui.preview=null;renderAdmin();};}
+  var apply=host.querySelector('[data-fp-apply]');if(apply)apply.onclick=function(){try{var fresh=prepare(ui.raw,options.getRecords());options.saveRecords(fresh.changes.map(function(c){return record(c.item);}));ui.preview=null;ui.draft=null;ui.raw='';ui.message='登録内容をこの端末に保存しました。家族への共有状況は上の表示をご確認ください。';ui.error='';renderAdmin();renderHome();}catch(e){ui.error='保存できませんでした。'+e.message;renderAdmin();}};
+  var discard=host.querySelector('[data-fp-discard]');if(discard)discard.onclick=function(){ui.preview=null;renderAdmin();};
+ }
+ function renderHome(){var host=document.getElementById('familyPlanHome');if(!host||!options)return;var date=today(),list=cards(options.getRecords(),date).filter(function(p){return !history.closed(date,p.id);}),sig=JSON.stringify([date,list]);if(sig===homeSignature&&host.firstElementChild)return;homeSignature=sig;homeDay=date;
+  host.innerHTML=list.length?'<section class="fp-home" aria-label="今日のひとこととおさらい"><p class="fp-eyebrow">ちょっと、ひと息</p>'+list.map(function(p){return '<article class="fp-child-card"><span class="fp-kind">'+TYPES[p.type]+'</span><h2>'+esc(p.title)+'</h2>'+(p.body?'<p>'+esc(p.body).replace(/\n/g,'<br>')+'</p>':'')+(p.type==='review'?'<details><summary>考えてから、答えを見てみよう</summary><p>'+esc(p.answer).replace(/\n/g,'<br>')+'</p></details>':'')+'<button type="button" data-fp-close="'+esc(p.id)+'">今日はとじる</button></article>';}).join('')+'<p class="fp-meta">読むだけでも大丈夫。やることの数には入らないよ。</p></section>':'';
+  host.querySelectorAll('[data-fp-close]').forEach(function(b){b.onclick=function(){var ok=history.close(date,b.dataset.fpClose);renderHome();if(!ok){var note=document.createElement('p');note.setAttribute('role','status');note.textContent='この端末に保存できなかったので、開き直すとまた表示されることがあります。';host.appendChild(note);}};});
+ }
+ api.mount=function(opts){options=opts;homeSignature='';renderHome();renderAdmin();};
+ root.setInterval(function(){if(!options||document.hidden)return;renderHome();var n=document.querySelector('[data-fp-sync]');if(n)n.textContent=options.syncStatus();},1000);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)renderHome();});
+ root.FamilyPlan=api;
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
 </head>
 <body>
 <style>
@@ -6067,7 +6144,86 @@ if(typeof module!=="undefined")module.exports=exports;else window.RihokoChess=ex
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
-<script src="family-sync.js"></script>
+<script id="family-sync-module">
+/* 未送信の変更を端末に残し、送信してから家族の最新データを取得する。 */
+(function(root){
+  'use strict';
+  var cols = ['todos','events','units','routines'];
+  function create(options){
+    var key = 'riho-study-sync-v1', saved = JSON.parse(options.storage.getItem(key) || '{}');
+    var queue = saved.queue || [], initialized = !!saved.initialized, running = null;
+    function save(){ options.storage.setItem(key, JSON.stringify({queue:queue,initialized:initialized})); }
+    function status(value){options.status(value,queue.length);}
+    function validate(data){
+      if (!data || !cols.every(function(c){return Array.isArray(data[c]);}) || !data.routineDone || typeof data.routineDone !== 'object') throw new Error('共有データの形式が不正です');
+      return data;
+    }
+    function enqueue(op){
+      queue.push(JSON.parse(JSON.stringify(op)));
+      try {save();} catch(e){status('storage-error'); return;}
+      refresh();
+    }
+    function enqueueBatch(ops){
+      var previous=queue;
+      queue=queue.concat(JSON.parse(JSON.stringify(ops)));
+      try{save();}catch(e){queue=previous;status('storage-error');throw e;}
+      refresh();
+    }
+    function applyPending(data){
+      var next = JSON.parse(JSON.stringify(data));
+      queue.forEach(function(op){
+        if (op.type === 'done') next.routineDone[op.key] = op.done;
+        else {
+          var id = op.type === 'upsert' ? op.item.id : op.id;
+          next[op.collection] = next[op.collection].filter(function(x){return x.id !== id;});
+          if (op.type === 'upsert') next[op.collection].push(op.item);
+        }
+      });
+      return next;
+    }
+    function refresh(importLocal){
+      if (running) return running;
+      var local = options.snapshot();
+      if (!initialized && !importLocal && (cols.some(function(c){return local[c].length;}) || Object.keys(local.routineDone).length)) {status('setup'); return Promise.resolve();}
+      running = (async function(){
+        status('syncing');
+        try {
+          // 初回移行は保護者が明示した時だけ。共有側の同じIDは上書きしない。
+          if (!initialized && importLocal) {
+            var remote = validate(await options.pull());
+            cols.forEach(function(c){local[c].forEach(function(item){
+              if (!remote[c].some(function(x){return x.id === item.id;}) && !queue.some(function(op){return op.collection === c && (op.id || (op.item && op.item.id)) === item.id;})) queue.push({type:'upsert',collection:c,item:item});
+            });});
+            Object.keys(local.routineDone).forEach(function(k){if (!(k in remote.routineDone) && !queue.some(function(op){return op.type === 'done' && op.key === k;})) queue.push({type:'done',key:k,done:local.routineDone[k]});});
+            initialized = true; save();
+          }
+          while (queue.length) {
+            await options.send(queue[0]);
+            queue.shift(); save();
+          }
+          var data = validate(await options.pull());
+          options.apply(applyPending(data));
+          initialized = true; save(); status(queue.length ? 'pending' : 'synced');
+        } catch(e) {status('error');}
+        finally {running = null;}
+      })();
+      return running;
+    }
+    async function adopt(){
+      if (running) return running;
+      try {
+        options.storage.setItem('riho-study-before-sharing-v1', JSON.stringify(options.snapshot()));
+        initialized = true; save();
+      } catch(e){status('storage-error'); return;}
+      return refresh();
+    }
+    return {enqueue:enqueue,enqueueBatch:enqueueBatch,refresh:refresh,adopt:adopt,pending:function(){return queue.length;}};
+  }
+  if (typeof module !== 'undefined' && module.exports) module.exports = {create:create};
+  else root.FamilySync = {create:create};
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <script>
 /* Rihoko用アダプター。登録済み端末は先に開き、確認は裏側で行う。 */
 (function(){
@@ -7532,7 +7688,7 @@ window.ReviewPacks=[
 (function(){
   "use strict";
 
-  var APP_VERSION = "2026.12.12.5";
+  var APP_VERSION = "2026.12.12.6";
 
   var STORAGE_KEY = "riho-study-state-v1";
   var state = {
@@ -7586,7 +7742,18 @@ window.ReviewPacks=[
     } catch(e) { /* ignore */ }
   }
 
-  function normalEvents(){return state.events.filter(function(e){return !SchoolTimetable.isRecord(e);});}
+  function normalEvents(){return state.events.filter(function(e){return !SchoolTimetable.isRecord(e)&&!FamilyPlan.isRecord(e);});}
+  function saveFamilyPlans(records){
+    if(!records.length)return;
+    var previous=state.events, oldRaw=localStorage.getItem(STORAGE_KEY);
+    var next=previous.filter(function(e){return !records.some(function(r){return r.id===e.id;});}).concat(records);
+    localStorage.setItem(STORAGE_KEY,JSON.stringify({todos:state.todos,events:next,units:state.units,routines:state.routines,routineDone:state.routineDone}));
+    state.events=next;
+    try{
+      if(familySync)familySync.enqueueBatch(records.map(function(item){return {type:'upsert',collection:'events',item:item};}));
+      else if(!['127.0.0.1','localhost'].includes(location.hostname))throw Error('家族共有を読み込めません。画面を更新してください。');
+    }catch(e){state.events=previous;if(oldRaw===null)localStorage.removeItem(STORAGE_KEY);else localStorage.setItem(STORAGE_KEY,oldRaw);throw e;}
+  }
   function saveSchoolWeek(item){
     var next=state.events.filter(function(e){return e.id!==item.id;}).concat([item]);
     localStorage.setItem(STORAGE_KEY,JSON.stringify({todos:state.todos,events:next,units:state.units,routines:state.routines,routineDone:state.routineDone}));
@@ -7760,7 +7927,7 @@ window.ReviewPacks=[
       };
     });
     var detective=window.DailyDetective&&DailyDetective.item(dateStr,todayStr());
-    return fromTodos.concat(fromRoutines,detective?[detective]:[]).sort(function(a,b){ return (a.priority||2)-(b.priority||2); });
+    return fromTodos.concat(fromRoutines,FamilyPlan.tasks(state.events,dateStr,state.routineDone),detective?[detective]:[]).sort(function(a,b){ return (a.priority||2)-(b.priority||2); });
   }
 
   /* ---------------- rendering ---------------- */
@@ -7838,6 +8005,7 @@ window.ReviewPacks=[
     app.innerHTML = isParent ? renderParent() : renderChild();
     bindEvents();
     if(window.HomeCompanion) HomeCompanion.mount(function(){return normalEvents();});
+    FamilyPlan.mount({storage:localStorage,getRecords:function(){return state.events;},saveRecords:saveFamilyPlans,syncStatus:syncStatusText});
     if(window.GootaraAlien) GootaraAlien.mount(function(){return {
       date:todayStr(),active:state.view==='home'&&(!state.historyDate||state.historyDate===todayStr()),items:combinedItemsForDate(todayStr())
     };});
@@ -7923,6 +8091,7 @@ window.ReviewPacks=[
 
     var gootaraComplete=window.GootaraAlien&&GootaraAlien.progress(todays).complete;
     html += gootaraComplete ? '<div id="gootaraHome"></div>' : '<div id="homeCompanion"></div>';
+    html += '<div id="familyPlanHome"></div>';
     html += dayNavigation(today);
     var completed = todays.filter(function(t){ return t.done; }).length;
     var pending = todays.filter(function(t){ return !t.done; });
@@ -7989,7 +8158,7 @@ window.ReviewPacks=[
 
   // 予定が指定日に発生するか(単発 or 毎週くり返し)を判定
   function eventOccursOnDate(ev, dateStr){
-    if(SchoolTimetable.isRecord(ev))return false;
+    if(SchoolTimetable.isRecord(ev)||FamilyPlan.isRecord(ev))return false;
     if (!ev.recurring) return ev.date === dateStr;
     var dow = new Date(dateStr + "T00:00:00").getDay();
     if ((ev.days || []).indexOf(dow) === -1) return false;
@@ -8262,7 +8431,7 @@ window.ReviewPacks=[
       ptab("history","学習履歴") + ptab("content","教材・学習記録") + ptab("more","その他の設定") +
       '</div>';
 
-    if (state.parentTab === "family") html += renderFamily()+'<section id="homeCompanionAdmin"></section>';
+    if (state.parentTab === "family") html += '<section id="familyPlanAdmin"></section>'+renderFamily()+'<section id="homeCompanionAdmin"></section>';
     else if (state.parentTab === "schedule") html += renderParentSchedule();
     else if (state.parentTab === "calendar") html += renderParentCalendar();
     else if (state.parentTab === "units") html += renderParentUnits();
