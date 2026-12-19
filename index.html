@@ -1846,7 +1846,7 @@ body.dark-mode .gootara-card button,body.dark-mode .gootara-dialog button{backgr
   function progress(items){
     var tasks=(items||[]).filter(function(t){return !t.dailyLife;});
     var done=tasks.filter(function(t){return t.done===true;}).length;
-    return {total:tasks.length,done:done,complete:tasks.length>0&&done===tasks.length};
+    return {pending:tasks.filter(function(t){return t.done!==true;}),total:tasks.length,done:done,complete:tasks.length>0&&done===tasks.length};
   }
   function createSeen(storage){
     var memory={};
@@ -2003,6 +2003,21 @@ body.dark-mode .gootara-card button,body.dark-mode .gootara-dialog button{backgr
 })(typeof window!=='undefined'?window:globalThis);
 
 </script>
+<style>
+.star-guide{margin:12px 0 18px;padding:14px 18px;border:1px solid #ded5f5;border-radius:22px;background:linear-gradient(125deg,#f3eeff,#fff5ee);color:#574478;overflow-wrap:anywhere}
+.star-guide h2,.star-guide summary{margin:0;font-size:clamp(16px,3.2vw,21px);font-weight:800;line-height:1.5;color:inherit}
+.star-guide summary{cursor:pointer;font-size:16px}
+.star-guide ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.star-guide li button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;background:#fffd;color:inherit;padding:12px 14px;border-radius:15px;font:inherit;cursor:pointer}
+.star-guide small{display:block;font-size:14px;margin-top:4px;line-height:1.55}
+.star-guide b{flex:none;font-size:14px;color:#684595}
+.star-guide button:focus-visible,.todo-list .check:focus{outline:3px solid #936ad0;outline-offset:3px}
+body.dark-mode .star-guide{background:#29263b;border-color:#534966;color:#f5ecff}
+body.dark-mode .star-guide li button{background:#383449;color:#faf5ff}
+body.dark-mode .star-guide b{color:#e5c7ff}
+@media(max-width:480px){.star-guide{padding:12px}.star-guide li button{align-items:flex-start;flex-direction:column;gap:6px}.star-guide b{align-self:flex-end}}
+
+</style>
 </head>
 <body>
 <style>
@@ -7656,7 +7671,7 @@ window.ReviewPacks=[
   }
   var api={createStore:createStore};if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
   var store=createStore(root.localStorage),dialog=null;
-  api.item=function(date,today){var d=store.get(date);if(date!==today&&!d)return null;return {id:'daily-detective',title:'探偵クイズ',category:'その他',priority:2,minutes:3,done:!!(d&&d.done),isDetective:true};};
+  api.item=function(date,today){var d=store.get(date);if(date!==today&&!d)return null;return {id:'daily-detective',title:'探偵クイズ',category:'その他',priority:2,minutes:3,done:!!(d&&d.done),isDetective:true,started:!!d,needsRating:!!(d&&d.answerSeen)};};
   api.card=function(t,date,readOnly){return '<button type="button" class="todo-card daily-detective-card '+(t.done?'done':'')+'" '+(readOnly?'disabled':'data-daily-detective="'+esc(date)+'"')+'><span class="check" aria-hidden="true">'+(t.done?'✓':'')+'</span><span class="todo-body"><span class="todo-title">🔎 探偵クイズ</span><span class="todo-meta">'+(t.done?'チェック済み · 今日の1問を見る':'理科・社会・日本地図から、今日の1問')+'</span></span><span aria-hidden="true">→</span></button>';};
   api.open=function(date,onDone){
     if(dialog)return;var d;try{d=store.open(date,root.LearningContent.getPacks(),root.JapanMapData);}catch(e){root.alert(e.message);return;}
@@ -7688,7 +7703,7 @@ window.ReviewPacks=[
 (function(){
   "use strict";
 
-  var APP_VERSION = "2026.12.12.6";
+  var APP_VERSION = "2026.12.19.1";
 
   var STORAGE_KEY = "riho-study-state-v1";
   var state = {
@@ -8078,6 +8093,19 @@ window.ReviewPacks=[
   function dayNavigation(date){
     return '<nav class="day-navigation" aria-label="日ごとの記録"><button data-day-offset="-1">← 前の日</button><input type="date" aria-label="見る日" data-history-date max="'+todayStr()+'" value="'+date+'"><button data-day-offset="1" '+(date>=todayStr()?'disabled':'')+'>次の日 →</button><button data-day-today>今日にもどる</button></nav>';
   }
+  function renderGootaraGuide(pending, expanded){
+    var title='グータラ星人に会うまで、あと'+pending.length+'こ！';
+    var rows=pending.map(function(t){
+      var action=t.isDetective?'data-focus-task="daily-detective"':'data-guide-target="'+escapeHtml(t.id)+'"';
+      var hint=t.isDetective?(t.needsRating?'答えとくらべて、ふり返りをひとつ選ぼう。':'今日の１問に答えて、ふり返りまでやってみよう。'):'終わったら「きょうやること」でチェックしてね。';
+      var label=t.isDetective?(t.started?'つづきから':'クイズを開く'):'チェックへ';
+      return '<li><button type="button" '+action+'><span><strong>'+escapeHtml(t.title)+'</strong><small>'+hint+'</small></span><b>'+label+' ›</b></button></li>';
+    }).join('');
+    var content='<ul>'+rows+'</ul>';
+    return expanded?'<section class="star-guide"><h2>🌙 '+title+'</h2>'+content+'</section>':
+      '<details class="star-guide"><summary>'+title+'</summary>'+content+'</details>';
+  }
+
   function renderHome(){
     var today = state.historyDate || todayStr();
     var todays = combinedItemsForDate(today);
@@ -8089,12 +8117,15 @@ window.ReviewPacks=[
     var html = '<div class="greeting"><p class="hello">' + greetingWord() + '</p>' +
       '<p class="date">' + fmtDateLong(today) + '</p></div>';
 
-    var gootaraComplete=window.GootaraAlien&&GootaraAlien.progress(todays).complete;
+    var study=GootaraAlien.progress(todays);
+    var gootaraComplete=study.complete;
+    var pending=study.pending;
+    var guideOpen=!pending.some(function(t){return !t.isRoutine&&!t.isDetective;});
+    if(pending.length&&guideOpen)html+=renderGootaraGuide(pending,true);
     html += gootaraComplete ? '<div id="gootaraHome"></div>' : '<div id="homeCompanion"></div>';
     html += '<div id="familyPlanHome"></div>';
     html += dayNavigation(today);
-    var completed = todays.filter(function(t){ return t.done; }).length;
-    var pending = todays.filter(function(t){ return !t.done; });
+    var completed = study.done;
     var dailyLife = todays.filter(function(t){ return t.dailyLife; });
     if (dailyLife.length) {
       var left = dailyLife.filter(function(t){ return !t.done; }).length;
@@ -8103,22 +8134,16 @@ window.ReviewPacks=[
     var selected = pending.find(function(t){ return t.id === state.focusedTaskId; });
     var first = selected || pending[0];
     var questLabel = state.childTheme === "gentle" ? "きょうのクエスト" : "きょうの学習";
-    if(todays.length && !gootaraComplete){
+    if(first && (!guideOpen || !first.isDetective)){
     html += '<section class="daily-hero" aria-label="きょうの進みぐあい"><div class="hero-eyebrow">' + questLabel + '</div>';
-    if (first) {
+
       html += '<h2>' + (selected ? 'いまは、これに集中しよう' : 'ひとつずつ、できるをふやそう') + '</h2>' +
         '<p class="hero-task">' + addFurigana(first.title) + '</p>' +
         '<p class="hero-detail">' + (first.minutes ? 'めやす ' + escapeHtml(first.minutes) + '分 · ' : '') + 'あと ' + pending.length + 'こ</p>' +
         (selected ? '<button class="hero-start" data-toggle="' + escapeHtml(first.id) + '">できた！</button>' :
           '<button class="hero-start" data-focus-task="' + escapeHtml(first.id) + '">これをはじめる →</button>');
-    } else {
-      state.focusedTaskId = null;
-      html += '<h2>' + (todays.length ? 'きょうの分、できたね！' : 'きょうは何をしてみよう？') + '</h2>' +
-        '<p class="hero-detail">' + (todays.length ? 'がんばったね。ゆっくり休もう。' : '気になる問題をえらんではじめられるよ。') + '</p>' +
-        '<button class="hero-start" data-tab="' + (todays.length ? 'dekita' : 'manabu') + '">' + (todays.length ? 'できたことを見る' : '探偵クイズを開く →') + '</button>';
-    }
-    if (todays.length) html += '<div class="daily-progress"><span>' + completed + ' / ' + todays.length + ' できた</span><progress value="' + completed + '" max="' + todays.length + '" aria-label="きょうの完了数"></progress></div>';
-    html += '</section>';
+    if (study.total) html += '<div class="daily-progress"><span>' + completed + ' / ' + study.total + ' できた</span><progress value="' + completed + '" max="' + study.total + '" aria-label="きょうの完了数"></progress></div>';
+    html += '</section>' + (guideOpen ? '' : renderGootaraGuide(pending,false));
     }
     html += renderRewardCard(false);
     html += '<div class="home-columns"><section><h2 class="section-label">きょうやること</h2>';
@@ -8982,6 +9007,12 @@ window.ReviewPacks=[
     });
     var readingToggle = document.getElementById("readingToggle");
     if (readingToggle) readingToggle.onchange = function(){ state.showReading = readingToggle.checked; saveAppearance(); };
+    app.querySelectorAll('[data-guide-target]').forEach(function(button){
+      button.onclick=function(){
+        var check=Array.from(app.querySelectorAll('.todo-list [data-toggle]')).find(function(el){return el.dataset.toggle===button.dataset.guideTarget;});
+        if(check){check.focus({preventScroll:true});check.scrollIntoView({block:'center'});}
+      };
+    });
     app.querySelectorAll("[data-focus-task]").forEach(function(b){
       b.onclick = function(){ var id=b.getAttribute('data-focus-task');if(id==='daily-detective'){DailyDetective.open(todayStr(),render);return;}state.focusedTaskId = id; render(); };
     });
