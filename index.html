@@ -1665,7 +1665,32 @@ body[class].dark-mode #app :is(.hero-start,.btn-primary){background:#6e9bd6;colo
 body[class].dark-mode #app .tabbar{background:#12171cf5}
 }
 </style>
-<style>.daily-detective-card{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border:1px solid #c3d9ce;background:#f3faf5}.daily-detective-card .todo-title,.daily-detective-card .todo-meta{display:block}.daily-detective-card>.check{flex:none}.daily-detective-dialog{box-sizing:border-box;width:min(880px,calc(100% - 20px));max-height:92dvh;overflow:auto;border:1px solid #bdd3cb;border-radius:22px;padding:24px;background:#fafcf8;color:#244c45;font:17px/1.8 sans-serif}.daily-detective-dialog::backdrop{background:#122d38b3}.daily-detective-dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px}.daily-detective-dialog h2{margin:0;font-size:25px}.daily-detective-dialog h3{font-size:23px}.daily-detective-dialog p{white-space:pre-wrap}.daily-detective-dialog button{min-height:46px;padding:10px 16px;border:1px solid #8eb5a6;border-radius:12px;background:white;color:#244c45;font:inherit;cursor:pointer}.daily-detective-dialog button:focus-visible{outline:3px solid #397fba;outline-offset:3px}.daily-detective-dialog button[aria-pressed=true]{background:#d8ede1;border:2px solid #286c5c}.dd-passage,.dd-hint,.dd-solution{padding:18px;background:#edf2e9;border-radius:14px}.dd-prompt{font-weight:bold;font-size:20px}.dd-choices{display:grid;gap:10px}.dd-actions,.dd-ratings{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.dd-paper{display:block;padding:12px 0}.dd-paper input{width:22px;height:22px;vertical-align:middle}.daily-detective-dialog textarea{box-sizing:border-box;width:100%;font:inherit;padding:12px}.dd-note{font-size:12px;color:#597268}.dd-done{background:#d9efdf;padding:16px;border-radius:12px;font-weight:bold}.daily-detective-dialog [data-dd-error]{color:#943a21}.daily-detective-dialog [data-dd-error]:empty{display:none}.dd-map.jq-app{padding:0;border:0}.dd-map .jq-pref{pointer-events:none}.dd-map .jq-map{height:400px}.dd-map .jq-map-expanded .jq-map{height:calc(100dvh - 200px)}
+<style>.daily-detective-card{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border:1px solid #c3d9ce;background:#f3faf5}.daily-detective-card .todo-title,.daily-detective-card .todo-meta{display:block}.daily-detective-card>.check{flex:none}.daily-detective-dialog{box-sizing:border-box;width:min(880px,calc(100% - 20px));max-height:92dvh;overflow:auto;border:1px solid #bdd3cb;border-radius:22px;padding:24px;background:#fafcf8;color:#244c45;font:17px/1.8 sans-serif}.dd-case .dd-choices button{text-align:left;display:flex;align-items:center;gap:12px;line-height:1.6}
+.dd-case .dd-choices button::before{content:"";box-sizing:border-box;flex:none;border:2px solid #789d92;border-radius:50%;width:19px;height:19px}
+.dd-case .dd-choices button[aria-pressed=true]::before{background:#256350;border:4px solid white;outline:2px solid #256350}
+.dd-case .dd-choices button:disabled{opacity:1;cursor:default}
+.dd-case .dd-actions button[data-dd-solution]:enabled,.dd-case [data-dd-finish]{color:white;background:#205c4c}
+.dd-case .dd-actions button:disabled,.dd-case .dd-ratings button:disabled{opacity:.6;cursor:default}
+.dd-case .dd-second{margin-top:20px;border-top:1px solid #b6cfc6}
+.dd-case .dd-passage{font-variant-numeric:tabular-nums;line-height:1.9}
+.dd-case .dd-check{font-weight:bold}
+.dd-case .dd-prompt:focus,.dd-case .dd-check:focus{outline:none}
+.dd-case .dd-solution{border-left:4px solid #286c5c}
+.dd-case .dd-locate summary{cursor:pointer;font-weight:bold;padding:10px 0}
+.dd-case .dd-locate button{padding:8px;font-size:16px}
+.dd-case .dd-locate .jq-map-wrap{padding:4px}
+body[class].dark-mode dialog.dd-case{background:#191f25;color:#eef4fa;border-color:#405064}
+body[class].dark-mode .dd-case :is(.dd-passage,.dd-solution,.dd-hint){background:#222c35;color:#eff4fd}
+body[class].dark-mode .dd-case :is(.dd-note,.dd-done){background:#17222c;color:#bed1e5}
+.review-study .rs-question{scroll-margin-top:80px}
+.review-study [data-rewrite-draw] .lc-draw-header b{overflow-wrap:anywhere}
+.review-study [data-rewrite-draw]:not(.lc-drawing-expanded) .lc-draw-header b{font-size:0}
+.review-study [data-rewrite-draw]:not(.lc-drawing-expanded) .lc-draw-header b:after{content:"途中式の手書きらん";font-size:16px}
+.review-study .rewrite-pick summary{padding:12px 4px;font-weight:bold;cursor:pointer}
+.review-study .rewrite-pick button{overflow-wrap:anywhere}
+.review-study [data-rewrite-draw].lc-drawing-expanded{background:#f3f8f5;color:#244c45}
+
+.daily-detective-dialog::backdrop{background:#122d38b3}.daily-detective-dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px}.daily-detective-dialog h2{margin:0;font-size:25px}.daily-detective-dialog h3{font-size:23px}.daily-detective-dialog p{white-space:pre-wrap}.daily-detective-dialog button{min-height:46px;padding:10px 16px;border:1px solid #8eb5a6;border-radius:12px;background:white;color:#244c45;font:inherit;cursor:pointer}.daily-detective-dialog button:focus-visible{outline:3px solid #397fba;outline-offset:3px}.daily-detective-dialog button[aria-pressed=true]{background:#d8ede1;border:2px solid #286c5c}.dd-passage,.dd-hint,.dd-solution{padding:18px;background:#edf2e9;border-radius:14px}.dd-prompt{font-weight:bold;font-size:20px}.dd-choices{display:grid;gap:10px}.dd-actions,.dd-ratings{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.dd-paper{display:block;padding:12px 0}.dd-paper input{width:22px;height:22px;vertical-align:middle}.daily-detective-dialog textarea{box-sizing:border-box;width:100%;font:inherit;padding:12px}.dd-note{font-size:12px;color:#597268}.dd-done{background:#d9efdf;padding:16px;border-radius:12px;font-weight:bold}.daily-detective-dialog [data-dd-error]{color:#943a21}.daily-detective-dialog [data-dd-error]:empty{display:none}.dd-map.jq-app{padding:0;border:0}.dd-map .jq-pref{pointer-events:none}.dd-map .jq-map{height:400px}.dd-map .jq-map-expanded .jq-map{height:calc(100dvh - 200px)}
 @media(max-width:600px){.daily-detective-dialog{padding:18px 14px}.daily-detective-dialog header{align-items:flex-start}.daily-detective-dialog header button{font-size:14px}.dd-map .jq-map{height:330px}.dd-ratings{display:grid}}
 @media print{.daily-detective-dialog{display:none}}
 
@@ -6919,6 +6944,212 @@ body.dark-mode .learning-content .jq-app :is(.jq-feedback,.jq-hint){background:#
 <script>
 window.ReviewPacks=[
 {
+ "format": "rihoko-review-v1",
+ "id": "math-rewrite-20261230",
+ "revision": 1,
+ "title": "算数｜計算のくふう・式の書きかえ（全13問）",
+ "createdAt": "2026-12-30T00:34:00+09:00",
+ "generatorVersion": "math-rewrite-v1",
+ "lessons": [
+  {
+   "id": "rewrite-1",
+   "subject": "算数",
+   "minutes": 5,
+   "title": "① 同じ数を外に出そう（問1〜3）",
+   "questions": [
+    {
+     "prompt": "問1　12×40＋12×10",
+     "choices": [
+      "12×（40＋12）",
+      "12×（40＋10）",
+      "12×（40−10）"
+     ],
+     "correctChoice": 1,
+     "hint": "どちらにもある数に、丸をつけてみよう。\n12が40こ と 12が10こ。12はぜんぶで何こ？",
+     "answer": "600",
+     "explanation": "12×40＋12×10\n＝12×（40＋10）\n＝12×50\n＝600"
+    },
+    {
+     "prompt": "問2　14×23＋14×17",
+     "choices": [
+      "14×（23＋14）",
+      "（14＋14）×（23＋17）",
+      "14×（23＋17）"
+     ],
+     "correctChoice": 2,
+     "hint": "同じ数はどれかな？　ほかの数に下線を引こう。\n14を外に書いたら、下線を引いた数を足そう。",
+     "answer": "560",
+     "explanation": "14×23＋14×17\n＝14×（23＋17）\n＝14×40\n＝560"
+    },
+    {
+     "prompt": "問3　38×16＋12×16",
+     "choices": [
+      "（38＋12）×16",
+      "（38＋16）×16",
+      "（38＋12）×（16＋16）"
+     ],
+     "correctChoice": 0,
+     "hint": "かけ算の後ろも見てみよう。何が同じかな？\n16を右にのこして、左の二つの数をまとめよう。",
+     "answer": "800",
+     "explanation": "38×16＋12×16\n＝（38＋12）×16\n＝50×16\n＝800"
+    }
+   ]
+  },
+  {
+   "id": "rewrite-2",
+   "subject": "算数",
+   "minutes": 6,
+   "title": "② 10や100になる組をさがそう（問4〜6）",
+   "questions": [
+    {
+     "prompt": "問4　2×37×5",
+     "choices": [
+      "（2＋5）×37",
+      "（2×5）＋37",
+      "（2×5）×37"
+     ],
+     "correctChoice": 2,
+     "hint": "先にかけると、きりのいい数になる組はある？\n2×5を見つけたらラッキー！",
+     "answer": "370",
+     "explanation": "2×37×5\n＝（2×5）×37\n＝10×37\n＝370"
+    },
+    {
+     "prompt": "問5　25×19×8",
+     "choices": [
+      "25×19×4×2",
+      "25×19×4",
+      "25×19×4×4"
+     ],
+     "correctChoice": 0,
+     "hint": "25と組にしたい数は、何だったかな？\n8を4×2に分けてみよう。のこった2はどこに書く？　25×4を見つけたらラッキー！",
+     "answer": "3800",
+     "explanation": "25×19×8\n＝25×19×4×2\n＝（25×4）×19×2\n＝100×19×2\n＝100×38\n＝3800"
+    },
+    {
+     "prompt": "問6　125×12×2",
+     "choices": [
+      "25×5×12",
+      "25×5×12×2",
+      "25×25×12×2"
+     ],
+     "correctChoice": 1,
+     "hint": "125の中から、2と組にできる数をさがそう。\n125を25×5にしてみよう。12も4×3に分けられるよ。",
+     "answer": "3000",
+     "explanation": "125×12×2\n＝25×5×12×2\n＝（25×12）×（5×2）\n＝300×10\n＝3000"
+    }
+   ]
+  },
+  {
+   "id": "rewrite-3",
+   "subject": "算数",
+   "minutes": 6,
+   "title": "③ 大きなかけ算を分けよう（問7〜8）",
+   "questions": [
+    {
+     "prompt": "問7　125×8×25×16",
+     "choices": [
+      "125×8×25×4×4",
+      "125×8×25×4",
+      "125×8×25×8×4"
+     ],
+     "correctChoice": 0,
+     "hint": "125と8をかけるといくつ？　25の相手もいるかな？\n16は4×4。25と組む4は一つ。もう一つも書こう。",
+     "answer": "400000",
+     "explanation": "125×8×25×16\n＝125×8×25×4×4\n＝（125×8）×（25×4）×4\n＝1000×100×4\n＝400000"
+    },
+    {
+     "prompt": "問8　125×24×12×25",
+     "choices": [
+      "125×8×3×4×25",
+      "125×8×3×4×4×25",
+      "125×8×3×4×3×25"
+     ],
+     "correctChoice": 2,
+     "hint": "24から8を、12から4を取り出せるかな？\n24＝8×3、12＝4×3。組を作ったあとの二つの3は？",
+     "answer": "900000",
+     "explanation": "125×24×12×25\n＝125×8×3×4×3×25\n＝（125×8）×（4×25）×3×3\n＝1000×100×3×3\n＝100000×9\n＝900000"
+    }
+   ]
+  },
+  {
+   "id": "rewrite-4",
+   "subject": "算数",
+   "minutes": 8,
+   "title": "④ 長い式をもう一度まとめよう（問9〜10）",
+   "questions": [
+    {
+     "prompt": "問9　18×13＋18×17＋22×30",
+     "choices": [
+      "18×（13＋18）＋22×30",
+      "18×（13＋17）＋22×30",
+      "18×（13＋17＋22）×30"
+     ],
+     "correctChoice": 1,
+     "hint": "初めの二つのかけ算だけを見よう。同じ数はどれ？\n13と17を足したら、後ろのかけ算と何が同じになった？",
+     "answer": "1200",
+     "explanation": "18×13＋18×17＋22×30\n＝18×（13＋17）＋22×30\n＝18×30＋22×30\n＝（18＋22）×30\n＝40×30\n＝1200"
+    },
+    {
+     "prompt": "問10　23×18＋23×14＋17×32＋68×40",
+     "choices": [
+      "23×（18＋14）＋17×32＋68",
+      "23×（18＋23）＋17×32＋68×40",
+      "23×（18＋14）＋17×32＋68×40"
+     ],
+     "correctChoice": 2,
+     "hint": "23でまとめてみよう。次に同じになる数はどれ？\n32でまとめた次は、68×40を40×68にしてみよう。",
+     "answer": "4000",
+     "explanation": "23×18＋23×14＋17×32＋68×40\n＝23×（18＋14）＋17×32＋68×40\n＝23×32＋17×32＋68×40\n＝（23＋17）×32＋68×40\n＝40×32＋68×40\n＝40×（32＋68）\n＝40×100\n＝4000"
+    }
+   ]
+  },
+  {
+   "id": "rewrite-5",
+   "subject": "算数",
+   "minutes": 10,
+   "title": "⑤ 自分でくふうしてみよう（問11〜13）",
+   "questions": [
+    {
+     "prompt": "問11　90−［｛（96÷12＋7）×6−30｝÷5］",
+     "choices": [
+      "90−［｛（8＋7）×6−30｝÷5］",
+      "90−［｛（8＋7）×6−30÷5｝］",
+      "90−［｛（8＋7）×6−30｝］"
+     ],
+     "correctChoice": 0,
+     "hint": "いちばん内がわのかっこは、どこからどこまで？\nまず96÷12だけ計算しよう。外の式はそのまま写そう。",
+     "answer": "78",
+     "explanation": "90−［｛（96÷12＋7）×6−30｝÷5］\n＝90−［｛（8＋7）×6−30｝÷5］\n＝90−［｛15×6−30｝÷5］\n＝90−［｛90−30｝÷5］\n＝90−［60÷5］\n＝90−12\n＝78"
+    },
+    {
+     "prompt": "問12　125×56×16×25",
+     "choices": [
+      "125×8×7×4×25",
+      "125×8×7×4×4×25",
+      "125×8×6×4×4×25"
+     ],
+     "correctChoice": 1,
+     "hint": "125と25。それぞれにどの数を組み合わせたい？\n56＝8×7、16＝4×4。使った数と、のこった数は？",
+     "answer": "2800000",
+     "explanation": "125×56×16×25\n＝125×8×7×4×4×25\n＝（125×8）×（4×25）×7×4\n＝1000×100×7×4\n＝100000×28\n＝2800000"
+    },
+    {
+     "prompt": "問13　27×16＋27×19＋23×35＋65×50",
+     "choices": [
+      "27×（16＋19）＋23×35＋65×50",
+      "27×（16＋27）＋23×35＋65×50",
+      "27×（16＋19）＋23×35＋65"
+     ],
+     "correctChoice": 0,
+     "hint": "かけ算が四つあるね。同じ数を使っているのはどの二つ？\n27でまとめたら、次は35。最後はどの数が同じかな？",
+     "answer": "5000",
+     "explanation": "27×16＋27×19＋23×35＋65×50\n＝27×（16＋19）＋23×35＋65×50\n＝27×35＋23×35＋65×50\n＝（27＋23）×35＋65×50\n＝50×35＋65×50\n＝50×（35＋65）\n＝50×100\n＝5000"
+    }
+   ]
+  }
+ ]
+},
+{
   "format": "rihoko-review-v1",
   "id": "science-no8-sound-20261212",
   "revision": 1,
@@ -7446,7 +7677,7 @@ window.ReviewPacks=[
     var seen=[];
     p.lessons=raw.lessons.map(function(l){
       var id=ident(l.id);if(seen.includes(id))throw Error('問題IDが重複しています。');seen.push(id);
-      if(!['算数','国語','理科','社会','英語'].includes(l.subject)||!Number.isInteger(l.minutes)||l.minutes<1||l.minutes>10||!Array.isArray(l.questions)||l.questions.length!==2)throw Error('教科・時間・2問の構成を確認してください。');
+      if(!['算数','国語','理科','社会','英語'].includes(l.subject)||!Number.isInteger(l.minutes)||l.minutes<1||l.minutes>10||!Array.isArray(l.questions)||(l.questions.length!==2&&!(p.id==='math-rewrite-20261230'&&l.questions.length===3)))throw Error('教科・時間・問題の構成を確認してください。');
       return {id:id,skill:l.skill||null,subject:l.subject,title:text(l.title,120),minutes:l.minutes,questions:l.questions.map(function(q){
         var out={prompt:text(q.prompt,2000),hint:text(q.hint,800),answer:text(q.answer,1500),explanation:text(q.explanation,3000)};
         if(q.choices!==undefined){if(!Array.isArray(q.choices)||![3,4,5].includes(q.choices.length)||new Set(q.choices).size!==q.choices.length||!Number.isInteger(q.correctChoice)||q.correctChoice<0||q.correctChoice>=q.choices.length)throw Error('選択肢を確認してください。');out.choices=q.choices.map(c=>text(c,1500));out.correctChoice=q.correctChoice;}
@@ -7464,12 +7695,12 @@ window.ReviewPacks=[
     function start(p,l,fresh){
       var old=data.sessions.filter(function(s){return s.pack.id===p.id&&s.pack.revision===p.revision&&s.lesson.id===l.id;}).slice(-1)[0];
       if(old&&!fresh)return copy(old);
-      var now=new Date().toISOString(),s={id:'r-'+Date.now()+'-'+Math.random().toString(36).slice(2,10),pack:Object.assign({id:p.id,revision:p.revision,title:p.title},Metadata.normalize(p)),lesson:copy(l),startedAt:now,updatedAt:now,step:0,responses:[{},{}],events:[]};
+      var now=new Date().toISOString(),s={id:'r-'+Date.now()+'-'+Math.random().toString(36).slice(2,10),pack:Object.assign({id:p.id,revision:p.revision,title:p.title},Metadata.normalize(p)),lesson:copy(l),startedAt:now,updatedAt:now,step:0,responses:l.questions.map(()=>({})),events:[]};
       var next=copy(data);next.sessions.push(s);commit(next);return copy(s);
     }
     function session(id){var s=data.sessions.find(function(x){return x.id===id;});return s?copy(s):null;}
     function update(id,step,patch,event){
-      var next=copy(data),s=next.sessions.find(function(x){return x.id===id;});if(!s||![0,1].includes(step))throw Error('復習記録が見つかりません。');
+      var next=copy(data),s=next.sessions.find(function(x){return x.id===id;});if(!s||!Number.isInteger(step)||!s.responses[step])throw Error('復習記録が見つかりません。');
       var r=s.responses[step],now=new Date().toISOString();
       if(['hint','solution','rating'].includes(event)&&r.initial===undefined)r.initial={answer:r.answer||'',drawing:copy(r.drawing||[]),at:now};
       if(patch.answer!==undefined){if(typeof patch.answer!=='string'||patch.answer.length>6000)throw Error('答えは6000文字以内にしてください。');if(r.answer!==patch.answer){r.answer=patch.answer;delete r.rating;delete r.check;}}
@@ -7478,7 +7709,7 @@ window.ReviewPacks=[
       if(patch.solutionSeen){r.solutionSeen=true;delete r.rating;}
       if(patch.rating){if(!ratings[patch.rating])throw Error('ふり返りの形式が違います。');if(patch.rating==='self'&&!canRateSelf(r))throw Error('ヒントや解説を使った記録を選んでください。');r.rating=patch.rating;}
       if(patch.note!==undefined)r.note=String(patch.note).slice(0,2000);
-      if(patch.step!==undefined){if(![0,1].includes(patch.step))throw Error('段階の形式が違います。');s.step=patch.step;}
+      if(patch.step!==undefined){if(!Number.isInteger(patch.step)||!s.responses[patch.step])throw Error('段階の形式が違います。');s.step=patch.step;}
       if(event)s.events.push({at:now,step:step,action:event,answer:r.answer||'',rating:r.rating||''});
       s.updatedAt=now;commit(next);return copy(s);
     }
@@ -7490,8 +7721,8 @@ window.ReviewPacks=[
       (next.practice||(next.practice=[])).push(p);return p;
     }
     function check(id,step){
-      if(![0,1].includes(step))throw Error('問題が見つかりません。');
-      const next=copy(data),s=next.sessions.find(s=>s.id===id);if(!s)throw Error('記録が見つかりません。');
+      if(!Number.isInteger(step)||step<0)throw Error('問題が見つかりません。');
+      const next=copy(data),s=next.sessions.find(s=>s.id===id);if(!s||!s.lesson.questions[step])throw Error('記録が見つかりません。');
       const q=s.lesson.questions[step],r=s.responses[step];if(!q.choices||!q.choices.includes(r.answer))throw Error('先に答えを選んでね。');
       const last=(r.attempts||[]).slice(-1)[0];if(r.check&&last&&last.answer===r.answer)return {correct:r.check.correct,repeat:true};
       const correct=r.answer===q.choices[q.correctChoice],now=new Date().toISOString();
@@ -7515,7 +7746,7 @@ window.ReviewPacks=[
     return '<svg class="rs-cubes" viewBox="0 0 '+w+' 155" role="img" aria-label="立方体'+n+'こを横につなぎ、となり合う面を共通に使った図"><g fill="none" stroke="currentColor" stroke-width="2">'+lines+'</g><g fill="currentColor">'+dots+'</g></svg>';
   }
   function questionHtml(q){return (q.passage?'<blockquote>'+esc(q.passage)+'</blockquote>':'')+'<p class="rs-prompt">'+esc(q.prompt)+'</p>'+diagram(q.diagram);}
-  function printHtml(l,answers,pack){return '<!doctype html><html lang="ja"><meta charset="utf-8"><title>'+esc(l.title)+(answers?'・解答解説':'・問題')+'</title><style>@page{size:A4;margin:18mm}body{font-family:sans-serif;line-height:1.8;color:#263b37}h1{font-size:20px}h2{font-size:17px}.rs-prompt,blockquote{white-space:pre-wrap}.rs-cubes{width:240px;height:130px}.rs-print-metadata{font-size:11px;line-height:1.5}.rs-print-metadata dl{margin:4px 0}.rs-print-metadata dl>div{display:grid;grid-template-columns:9em 1fr;gap:2px}.rs-print-metadata dd{margin:0;overflow-wrap:anywhere}.space{height:65mm;border-bottom:1px solid #aaa}article+article{break-before:page}button{padding:12px}@media print{button{display:none}}</style><body><button onclick="window.print()">印刷 / PDF保存</button>'+l.questions.map(function(q,i){return '<article><h1>'+esc(l.title)+(answers?' — 保護者用解答・解説':'')+'</h1><div class="rs-print-metadata">'+Metadata.detailsHtml(pack||{},l.id,'q'+(i+1)).replace('<details','<details open')+'</div><p>なまえ：________________　日づけ：________________</p><h2>'+(i?'数字・場面をかえた1問':'まず1問')+'</h2>'+questionHtml(q)+(q.choices?'<ol>'+q.choices.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ol>':'')+(answers?'<h3>答え</h3><p>'+esc(q.answer)+'</p><h3>考え方</h3><p>'+esc(q.explanation)+'</p><h3>迷ったときの小さなヒント</h3><p>'+esc(q.hint)+'</p>':'<div class="space"></div><p>自分で ／ 設問の読み直し ／ ヒントで ／ 解説のあと ／ また今度</p>')+'</article>';}).join('')+'</body></html>';}
+  function printHtml(l,answers,pack){return '<!doctype html><html lang="ja"><meta charset="utf-8"><title>'+esc(l.title)+(answers?'・解答解説':'・問題')+'</title><style>@page{size:A4;margin:18mm}body{font-family:sans-serif;line-height:1.8;color:#263b37}h1{font-size:20px}h2{font-size:17px}p,blockquote{white-space:pre-wrap}.rs-cubes{width:240px;height:130px}.rs-print-metadata{font-size:11px;line-height:1.5}.rs-print-metadata dl{margin:4px 0}.rs-print-metadata dl>div{display:grid;grid-template-columns:9em 1fr;gap:2px}.rs-print-metadata dd{margin:0;overflow-wrap:anywhere}.space{height:65mm;border-bottom:1px solid #aaa}article+article{break-before:page}button{padding:12px}@media print{button{display:none}}</style><body><button onclick="window.print()">印刷 / PDF保存</button>'+l.questions.map(function(q,i){return '<article><h1>'+esc(l.title)+(answers?' — 保護者用解答・解説':'')+'</h1><div class="rs-print-metadata">'+Metadata.detailsHtml(pack||{},l.id,'q'+(i+1)).replace('<details','<details open')+'</div><p>なまえ：________________　日づけ：________________</p><h2>'+(pack&&pack.id==='math-rewrite-20261230'?'式を一行ずつ書いて計算しよう。':i?'数字・場面をかえた1問':'まず1問')+'</h2>'+questionHtml(q)+(q.choices&&(!pack||pack.id!=='math-rewrite-20261230')?'<ol>'+q.choices.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ol>':'')+(answers?'<h3>答え</h3><p>'+esc(q.answer)+'</p><h3>考え方</h3><p>'+esc(q.explanation)+'</p><h3>迷ったときの小さなヒント</h3><p>'+esc(q.hint)+'</p>':'<div class="space"></div><p>自分で ／ 設問の読み直し ／ ヒントで ／ 解説のあと ／ また今度</p>')+'</article>';}).join('')+'</body></html>';}
   var store=null,selected=null,host=null,parentMode=false,message='',importDraft='',exportText='';
   function getStore(){if(!store)store=createStore(root.localStorage,root.ReviewPacks||[]);return store;}
   function status(s){return s.responses.every(function(r){return !!r.rating;})?'ふり返り済み':'続きから';}
@@ -7530,20 +7761,30 @@ window.ReviewPacks=[
     if(!s){
       function cards(list){return list.map(p=>'<section><h3>'+esc(p.title)+'</h3>'+p.lessons.map(l=>{
         var last=all.sessions.filter(x=>x.pack.id===p.id&&x.pack.revision===p.revision&&x.lesson.id===l.id).slice(-1)[0];
-        return '<article class="rs-card"><small>'+esc(l.subject)+' · '+l.minutes+'分</small><h3>'+esc(l.title)+'</h3>'+Metadata.compactHtml(p)+'<button data-review-open="'+p.id+'/'+l.id+'">'+(last?'続き・前の答えを見る':'選んで答える')+'</button>'+(last?'<button data-review-fresh="'+p.id+'/'+l.id+'">同じ問題をもう一度</button>':'')+'</article>';
+        return '<article class="rs-card"><small>'+esc(l.subject)+' · '+l.minutes+'分</small><h3>'+esc(l.title)+'</h3>'+Metadata.compactHtml(p)+'<button data-review-open="'+p.id+'/'+l.id+'">'+(last?'続き・前の答えを見る':p.id==='math-rewrite-20261230'?'式を書いてみる':'選んで答える')+'</button>'+(last?'<button data-review-fresh="'+p.id+'/'+l.id+'">同じ問題をもう一度</button>':'')+'</article>';
       }).join('')+'</section>').join('');}
       const practice=packs.filter(p=>p.id.startsWith('practice-'));
       host.innerHTML='<header class="rs-hero"><p class="rs-eyebrow">まちがいは、次の手がかり</p><h2>選んで、ひとつずつ。</h2><p>答えを選んで「答え合わせ」。ヒントや解説のあとに、別の1問でもたしかめよう。</p></header><div class="rs-list">'+(practice.length?'<h2>苦手に合わせた類題</h2>'+cards(practice.slice().reverse()):'')+'<details open><summary>これまでの問題を復習</summary>'+cards(packs.filter(p=>!p.id.startsWith('practice-')))+'</details></div><details><summary>前の取り組みを見る（'+all.sessions.length+'件）</summary>'+all.sessions.slice().reverse().map(x=>'<p><button data-session="'+esc(x.id)+'">'+esc(dateLabel(x.startedAt)+' '+x.lesson.title)+'</button></p>').join('')+'</details><p class="rs-note">問題と記録はこの端末・ブラウザーに保存されます。過去の問題も何度でも選べます。</p><p role="status" data-rs-status>'+esc(message)+'</p>';
       ['open','fresh'].forEach(kind=>host.querySelectorAll('[data-review-'+kind+']').forEach(b=>b.onclick=()=>act(()=>{const [pid,lid]=b.getAttribute('data-review-'+kind).split('/'),p=packs.find(p=>p.id===pid),l=p.lessons.find(l=>l.id===lid);selected=db.start(p,l,kind==='fresh').id;message='';})));
       host.querySelectorAll('[data-session]').forEach(b=>b.onclick=()=>{selected=b.dataset.session;message='';draw();});return;
     }
-    var i=s.step,q=s.lesson.questions[i],r=s.responses[i],choiceMode=!!q.choices;
+    var i=s.step,q=s.lesson.questions[i],r=s.responses[i],choiceMode=!!q.choices,rewrite=s.pack.id==='math-rewrite-20261230';
+    const scratch=rewrite?'<p>ノートか手書きらんに、式を一行ずつ書いて、最後の答えまで出そう。</p><div data-rewrite-draw class="lc-scratchpad"></div>':'';
+    const pickIntro=rewrite?'<details class="rewrite-pick" '+(r.answer?'open':'')+'><summary>書けたら、式をたしかめよう</summary><p>もとの式と同じ答えになる式はどれ？ 自分とちがうやり方でも、同じ数になるか考えよう。</p>':'';
+    const hints=q.hint.split('\n'),hintHtml=rewrite?esc(hints[0])+(hints[1]?'<details><summary>もう一つヒント</summary>'+esc(hints[1])+'</details>':''):esc(q.hint);
+    const worked=rewrite?'<section class="lx-explanation"><h3>途中の式の例</h3><p style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:2;font-size:18px">'+esc(q.explanation)+'</p><p>答えは '+esc(q.answer)+'。自分の式と一行ずつくらべよう。ほかのまとめ方でもいいよ。</p></section>':'';
+
     const feedback=r.check?(r.check.correct?'<div class="lc-correct"><span class="lc-correct-circle">○</span><strong>正解！ よくできたね。</strong></div>':'<div class="lc-retry">もう一度考えてみよう。'+(Adaptive.titles[s.lesson.skill||s.lesson.id]?'この考え方の類題を一覧に追加したよ。':'')+'</div>'):'';
-    host.innerHTML='<button data-rs-back>一覧にもどる</button><header><p>'+esc(s.lesson.subject)+' · '+(i+1)+' / 2問</p><h2>'+esc(s.lesson.title)+'</h2>'+Metadata.detailsHtml(s.pack,s.lesson.id,'q'+(i+1))+'</header><nav class="rs-steps">'+[0,1].map(n=>'<button data-rs-step="'+n+'" aria-current="'+(i===n?'step':'false')+'">'+(n+1)+'問目</button>').join('')+'</nav><article class="rs-question">'+questionHtml(q)+'<button data-rs-learn>まだ知らない・わからない → 先に学ぼう</button>'+(choiceMode?'<div class="lc-choices" role="group" aria-label="答えを選ぼう">'+q.choices.map((c,n)=>'<button data-rs-choice="'+n+'" aria-pressed="'+(r.answer===c)+'">'+(n+1)+'. '+esc(c)+'</button>').join('')+'</div><button data-rs-check>答え合わせ</button><div role="status" aria-live="polite">'+feedback+'</div><div data-rs-celebration></div>':'<p>以前の記録です。選択式で復習すると、前の記録を残して新しく始められます。</p><p>前の答え：'+esc(r.answer||'文字の答えなし')+'</p><div data-old-drawing></div><button data-rs-upgrade>選択式で復習する</button>')+'<div class="rs-actions"><button data-rs-hint>小さなヒント</button><button data-rs-solution>答え・解説</button></div>'+(r.hintSeen?'<aside class="rs-hint">'+esc(q.hint)+'</aside>':'')+(r.solutionSeen?Experience.explanationHtml(q,{subject:s.lesson.subject,title:s.lesson.title,skill:s.lesson.skill||s.lesson.id}):'')+(choiceMode?'<fieldset><legend>ふり返り</legend>'+Object.keys(ratings).map(k=>'<button data-rs-rating="'+k+'" '+(k==='self'&&!canRateSelf(r)?'disabled':'')+' aria-pressed="'+(r.rating===k)+'">'+ratings[k]+'</button>').join('')+'</fieldset>':'')+'<p role="status" data-rs-status>'+esc(message)+'</p></article><div class="rs-actions">'+(!i?'<button data-rs-step="1">次の1問</button>':'')+'<button data-rs-back>今日はここまで</button></div><details><summary>おうちの人へ・記録と印刷</summary><p>最初の答え：'+esc(r.initial?r.initial.answer:'まだ答え合わせしていません')+'</p><p>答え合わせ '+(r.attempts||[]).length+'回</p><p>'+esc(r.note||'')+'</p><button data-rs-print="questions">問題を印刷</button><button data-rs-print="answers">解答・解説を印刷</button></details>';
+    host.innerHTML='<button data-rs-back>一覧にもどる</button><header><p>'+esc(s.lesson.subject)+' · '+(i+1)+' / '+s.lesson.questions.length+'問</p><h2>'+esc(s.lesson.title)+'</h2>'+Metadata.detailsHtml(s.pack,s.lesson.id,'q'+(i+1))+'</header><nav class="rs-steps">'+s.lesson.questions.map((_,n)=>'<button data-rs-step="'+n+'" aria-current="'+(i===n?'step':'false')+'">'+(n+1)+'問目</button>').join('')+'</nav><article class="rs-question">'+questionHtml(q)+scratch+'<button data-rs-learn>まだ知らない・わからない → 先に学ぼう</button>'+(choiceMode?pickIntro+'<div class="lc-choices" role="group" aria-label="答えを選ぼう">'+q.choices.map((c,n)=>'<button data-rs-choice="'+n+'" aria-pressed="'+(r.answer===c)+'">'+(n+1)+'. '+esc(c)+'</button>').join('')+'</div><button data-rs-check>答え合わせ</button>'+(rewrite?'</details>':'')+'<div role="status" aria-live="polite">'+feedback+'</div><div data-rs-celebration></div>':'<p>以前の記録です。選択式で復習すると、前の記録を残して新しく始められます。</p><p>前の答え：'+esc(r.answer||'文字の答えなし')+'</p><div data-old-drawing></div><button data-rs-upgrade>選択式で復習する</button>')+'<div class="rs-actions"><button data-rs-hint>小さなヒント</button><button data-rs-solution>答え・解説</button></div>'+(r.hintSeen?'<aside class="rs-hint">'+hintHtml+'</aside>':'')+(r.solutionSeen?rewrite?worked:Experience.explanationHtml(q,{subject:s.lesson.subject,title:s.lesson.title,skill:s.lesson.skill||s.lesson.id}):'')+(choiceMode?'<fieldset><legend>ふり返り</legend>'+Object.keys(ratings).map(k=>'<button data-rs-rating="'+k+'" '+(k==='self'&&!canRateSelf(r)?'disabled':'')+' aria-pressed="'+(r.rating===k)+'">'+ratings[k]+'</button>').join('')+'</fieldset>':'')+'<p role="status" data-rs-status>'+esc(message)+'</p></article><div class="rs-actions">'+(i+1<s.lesson.questions.length?'<button data-rs-step="'+(i+1)+'">次の1問</button>':'')+'<button data-rs-back>今日はここまで</button></div><details><summary>おうちの人へ・記録と印刷</summary><p>最初の答え：'+esc(r.initial?r.initial.answer:'まだ答え合わせしていません')+'</p><p>答え合わせ '+(r.attempts||[]).length+'回</p><p>'+esc(r.note||'')+'</p><button data-rs-print="questions">問題を印刷</button><button data-rs-print="answers">解答・解説を印刷</button></details>';
+    if(rewrite&&root.LessonDrawing){
+      const pad=host.querySelector('[data-rewrite-draw]');
+      root.LessonDrawing.mount(pad,r.drawing||[],lines=>db.update(s.id,i,{drawing:lines}));
+      pad.querySelector('.lc-draw-header b').textContent=q.prompt;
+    }
     host.querySelectorAll('[data-rs-choice]').forEach(b=>b.onclick=()=>act(()=>{db.update(s.id,i,{answer:q.choices[Number(b.dataset.rsChoice)]},'choice');message='この端末に保存しました';}));
     const check=host.querySelector('[data-rs-check]');if(check)check.onclick=function(){try{const result=db.check(s.id,i);message='答え合わせと学んだ記録を保存しました';draw();if(!result.repeat)Experience.celebrate(host.querySelector('[data-rs-celebration]'),result.correct);}catch(e){notice('保存できませんでした：'+e.message);}};
     host.querySelectorAll('[data-rs-back]').forEach(b=>b.onclick=()=>{selected=null;message='';draw();});
-    host.querySelectorAll('[data-rs-step]').forEach(b=>b.onclick=()=>act(()=>{db.update(s.id,i,{step:Number(b.dataset.rsStep)},'step');message='';}));
+    host.querySelectorAll('[data-rs-step]').forEach(b=>b.onclick=()=>act(()=>{db.update(s.id,i,{step:Number(b.dataset.rsStep)},'step');message='';if(rewrite)requestAnimationFrame(()=>host.querySelector('.rs-question')?.scrollIntoView({block:'start'}));}));
     host.querySelector('[data-rs-hint]').onclick=()=>act(()=>db.update(s.id,i,{hintSeen:true},'hint'));
     host.querySelector('[data-rs-solution]').onclick=()=>act(()=>db.update(s.id,i,{solutionSeen:true},'solution'));
     host.querySelector('[data-rs-learn]').onclick=function(){try{db.update(s.id,i,{solutionSeen:true},'solution');message='先に学んでから答えても大丈夫。解説のあとでためした記録が残るよ。';draw();var teaching=host.querySelector('.lx-explanation');if(teaching){teaching.setAttribute('tabindex','-1');teaching.focus({preventScroll:true});teaching.scrollIntoView({block:'start'});}}catch(e){notice('保存できませんでした：'+e.message);}};
@@ -7648,6 +7889,123 @@ window.ReviewPacks=[
 (function(root){
   'use strict';
   var KEY='rihoko-daily-detective-v1';
+  // Two decisions per case. Each list starts with the key and is shuffled independently.
+  function caseBank(v){
+    const n=1+v%5,k=n*2,bank=[];
+    let kind='理科';
+    function pair(skill,basic,deep){
+      [basic,deep].forEach(function(row,index){
+        const [title,passage,question,answers,why,reasons,hint,explanation]=row;
+        bank.push({kind,skill,level:index+1,id:'case2/'+skill+'/'+index+'/'+n,title,passage,
+          question:{question,choices:answers.split('|'),why,reasons:reasons.split('|'),hint,explanation}});
+      });
+    }
+    pair('sound',
+     ['糸電話の声','同じ糸電話で、同じ声を出したよ。\nア　糸をぴんとはる → よく聞こえた\nイ　糸をゆるめる → 聞こえにくい\nウ　糸をはって、指で強くつまむ → 聞こえにくい',
+      '指でつまむことのえいきょうを調べるには、どの二つをくらべる？','アとウ|アとイ|イとウ','その二つを選ぶ決め手は？','糸のはり方が同じで、指だけがちがう|聞こえ方が同じで、はり方がちがう|指でつまないまま、はり方だけ変える','調べたいこと以外をそろえよう。','アとウはどちらも糸をはっているね。つまむと糸のふるえが伝わりにくくなる。アとイでは糸のはり方を調べることになるよ。'],
+     ['音の高さのなぞ','同じ太さのわゴムをはじいた記録だよ。\nア　長さ10cm・ゆるい → 低い音\nイ　長さ10cm・強くはる → 高い音\nウ　長さ6cm・強くはる → イより高い音',
+      'アとウをくらべて「長さのせいだけで音が高くなった」と言える？','まだ言えない|長さだけが原因と言える|はり方だけが原因と言える','長さのえいきょうだけを調べ直す組は？','イとウ|アとイ|アとウ','長さとはり方をべつべつに見てね。','アとウは二つの条件がちがうよ。イとウなら、同じ強さではったまま長さだけが変わる。短いほうが高い音になったね。']);
+    pair('seed',
+     ['たねの実験','同じたねを10こずつ、同じ日数だけ置いたよ。\nア　20度・水あり → 9こ発芽\nイ　20度・水なし → 0こ発芽\nウ　5度・水あり → '+n+'こ発芽',
+      '水があるとき、温度で芽の出方が変わったか調べる組は？','アとウ|イとウ|アとイ','この記録から言えることは？','20度では5度より'+(9-n)+'こ多く芽が出た|20度では5度より9こ多く芽が出た|5度では水があっても芽が出なかった','水のある二つの皿をさがそう。','水のあるアとウをくらべるよ。9−'+n+'＝'+(9-n)+'こ。イは水がないので、温度の差だけを調べられないね。'],
+     ['暗い箱で芽は出る？','同じたねを同じ温度で10こずつ調べたよ。\nア　明るい・水あり → 8こ発芽\nイ　暗い・水なし → 0こ発芽\nウ　暗い・水あり → 8こ発芽',
+      '「このたねは光がないと芽が出ない」という予想は？','予想と合わない|予想と合う|暗い場所の記録が足りない','予想をくつがえす決め手は？','ウは光がなくても芽が出た|イは光がなくて芽が出なかった|アとイで芽の数がちがう','「光がないのに芽が出た」例をさがそう。','ウの8こが反対の例だよ。イには水もないね。芽が出ることと、そのあと葉が育つことは分けて考えよう。']);
+    pair('change',
+     ['氷はどちらが多くとけた？','氷の重さをはかったよ。とけた水はのぞいたよ。\n赤い皿　'+(60+k)+'g → 40g\n青い皿　45g → '+(30+n)+'g',
+      'とけた氷が多いのは？','赤い皿|青い皿|同じ重さ','とけた重さは赤、青の順に何g？',(20+k)+'と'+(15-n)+'|40と'+(30+n)+'|'+(15-n)+'と'+(20+k),'はじめの重さは同じかな？','赤は'+(60+k)+'−40＝'+(20+k)+'g、青は45−'+(30+n)+'＝'+(15-n)+'g。残った重さだけでは、とけた量はくらべられないよ。'],
+     ['二つのコップの水','水をこぼさず、同じ部屋に置いたよ。\n平たい皿　60mL → '+(48-n)+'mL（3時間）\n細いコップ　50mL → '+(42-n)+'mL（1時間）',
+      '記録した時間全体で、へった水が多いのは？','皿|コップ|同じ量','「口が広いから早くへる」と調べるには何をそろえ直す？','はじめの量と置く時間|口の広さと置く時間|はじめの量と口の広さ','へった量と、へる速さは同じかな？','皿は'+(12+n)+'mL、コップは'+(8+n)+'mLへった。でも皿は3時間も置いたよ。口の広さだけを変え、同じ時間で調べよう。']);
+    pair('shadow',
+     ['かげの方角','校庭にまっすぐ立てたぼうのかげが、朝は西、昼は北、午後は東にのびた。','午後に太陽があった方角は？','西|東|南','同じきまりで、昼の太陽はどちら？','南|北|西','ぼうをはさんで、光とかげはどちら側？','光が当たらない側にかげができるよ。午後の東の反対は西。昼の北の反対は南だね。'],
+     ['ライトを動かしたのはだれ？','上が北の図で考えよう。ぼうのかげが北西から北東へ動いたよ。ライトの高さは同じだよ。','ライトが最後にあったのは？','南西|南東|北東','ライトはどの向きに動いた？','東側から西側へ|西側から東側へ|北側から南側へ','北西の反対は南東だよ。最後のかげも反対にしてみよう。','かげが北西のときは南東から、北東のときは南西から光が来るよ。ライトは南側で東から西へ動いたね。']);
+    pair('magnet',
+     ['じしゃくのきょり','同じクリップを引きつけた一番遠いきょりだよ。近くではどれもくっついた。\n赤 '+(n+3)+'cm　青 '+n+'cm　白 '+(n+1)+'cm',
+      (n+2)+'cmはなしてもくっつくのは？','赤だけ|赤と白|青だけ','三つともくっつく一番遠いきょりは？',n+'cm|'+(n+1)+'cm|'+(n+3)+'cm','一つずつ、くっつくぎりぎりのきょりとくらべよう。','赤だけが'+(n+2)+'cmまでとどくね。三つともくっつくには、一番短い青の'+n+'cm以内に近づけよう。'],
+     ['かくれたじしゃくの極','ぼうじしゃくの左はア、右はイ。別のじしゃくのN極をアに近づけると、しりぞけ合った。もう一本のぼうじしゃくの端ウはイと引き合った。',
+      'ウは何極？','N極|S極|これだけでは決まらない','アとイは、順に何極？','NとS|SとN|NとN','同じ極はしりぞけ合い、ちがう極は引き合うよ。','Nとしりぞけ合うアはN。反対のイはS。イと引き合うウはNだね。']);
+    pair('living',
+     ['虫の育ち方','ア　卵 → いもむし → さなぎ → 羽のある親\nイ　卵 → 親に似た小さな虫 → 羽のある親',
+      'モンシロチョウの記録に合うのは？','ア|イ|両方','二つの育ち方を見分ける決め手は？','さなぎの時期があるか|卵から生まれるか|親に羽があるか','両方にあることを消してみよう。','モンシロチョウはさなぎをへて成虫になる。卵や羽は両方の記録に出てくるので、決め手にはならないよ。'],
+     ['どの記録がぬけた？','毎朝チョウを観察したよ。\n1日　卵のまま\n4日　葉を食べるよう虫\n10日　よう虫のまま\n18日　成虫になっていた',
+      '記録にない、さなぎの時期はいつ？','10日の観察後から18日の観察前|4日の観察後から10日の観察前|1日の観察後から4日の観察前','この記録だけでは決められないのは？','さなぎになった日付|よう虫とさなぎのどちらが先か|18日に成虫がいたか','見た日と、変わった日を分けよう。','10日にはまだよう虫、18日には成虫。その間にさなぎの時期があったよ。見ていない間の正しい日付まではわからないね。']);
+    pair('water',
+     ['色水の通り道','白い花のくきを赤い水につけたよ。\n5分後　くきの下だけが赤い\n15分後　くきの上も赤い\n30分後　花びらのすじも赤い',
+      '色水が進んだ向きに合うのは？','くきの下から花へ|花からくきの下へ|くきの真ん中から上下へ','10分後のようすとして一番考えやすいのは？','赤い部分が下から上へのびている|花だけが先に赤くなる|くきの下の色がぬけて花だけが赤い','最初に色がついたところから追おう。','下、上、花の順だね。10分後は5分後と15分後の間。見たことと、そこからの予想を分けよう。'],
+     ['ふくろの中の水つぶ','土をおおい、同じ場所でかわいたふくろをかぶせた。\nア　葉の多い枝 → 水つぶが多い\nイ　葉の少ない枝 → 水つぶが少ない\nウ　枝を入れない → 水つぶなし',
+      '結果に一番合う考えは？','葉からも水が出た|土だけから水が出た|ふくろだけから水が出た','ウを用意した目的は？','枝がないときにも水つぶができるか見る|葉の大きさで水の量が変わるか見る|土の水が根に入る速さを見る','ウで入れなかったものに注目。','ウには水つぶがなく、葉の多いアほど多かった。葉から出た水じょう気が水つぶになったと考えられるね。']);
+    pair('light',
+     ['光を集めると','同じ色の紙に、かがみではね返した光を重ねたよ。\n1まい　20度 → 23度\n2まい　20度 → '+(24+n)+'度\n3まい　20度 → '+(26+n)+'度',
+      '同じ時間で一番温度が上がったのは？','3まい|2まい|1まい','3まいのとき、2まいより何度多く上がった？','2度|'+(6+n)+'度|'+(4+n)+'度','それぞれ20度から何度上がったかな？','2まいで'+(4+n)+'度、3まいで'+(6+n)+'度上がった。上がり方の差は2度だよ。'],
+     ['黒い紙のほうが温まる？','同じ場所で10分間、日光に当てたよ。\n黒い厚紙　18度 → 30度\n白いうすい紙　22度 → 31度',
+      '温度の上がり方が大きかったのは？','黒い厚紙|白いうすい紙|同じ','色だけのちがいを調べ直すには？','紙の厚さと初めの温度をそろえる|紙の色と初めの温度をそろえる|紙の厚さと最後の温度をそろえる','最後の温度と、上がった温度はちがうよ。','黒は12度、白は9度上がった。白のほうが最後は高くても、上がり方は黒のほうが大きい。色以外の条件をそろえて確かめよう。']);
+
+
+    kind='社会';
+    pair('direction',
+     ['学校にもどろう','学校から東へ'+(n+2)+'区画、北へ2区画、さらに西へ'+n+'区画行くと公園だよ。道は方眼の形だよ。','公園から見て学校はどちら？','南西|北東|南東','東西の動きだけ考えると、公園は学校からどこ？','東へ2区画|西へ2区画|東へ'+(2*n+2)+'区画','地図に矢印をかき、帰りの向きも考えよう。','公園は学校の東に2、北に2。帰りは反対に西に2、南に2だから南西だよ。'],
+     ['図書館から駅へ','学校の北に3区画、東に2区画の所に駅。学校の西に2区画、北に5区画の所に図書館がある。','図書館から駅はどちら？','南東|北西|北東','まっすぐな東西・南北の道で、一番短い行き方は？','東に4、南に2|東に4、北に2|西に4、北に2','学校を真ん中に小さな地図をかこう。','西2から東2までは東に4。北5から北3へは南に2。出発点は図書館だよ。']);
+    pair('scale',
+     ['ちがう地図の道','赤の地図は1cmが100mで、道は'+(n+3)+'cm。青の地図は1cmが200mで、道は'+(n+2)+'cm。','実際に長い道は？','青|赤|同じ','実際の長さの差は？',(n+1)*100+'m|100m|'+(n+2)*100+'m','それぞれの道をまずmに直そう。','赤は'+(n+3)*100+'m、青は'+(n+2)*200+'mだよ。地図の1cmが表す長さをそろえてくらべよう。'],
+     ['地図をうつすと','1cmが50mの地図で、家から店まで6cm、そこから駅まで4cm。同じ道を1cmが100mの地図にうつすよ。','新しい地図で道の長さの合計は？','5cm|10cm|20cm','家から店までの実際の長さはどうなる？','300mのまま|150mにへる|600mにふえる','地図をかえても、町の道はのびないよ。','実際の長さは300mと200mで500m。新しい地図では100mが1cmなので3cmと2cmだよ。']);
+    pair('bus',
+     ['バスの時こく表','バスは8時05分、20分、35分に出るよ。乗る時間は12分、降りてから歩いて5分。','8時40分までに着く一番おそい便は？','8時20分|8時05分|8時35分','その便を降りるのは？','8時32分|8時37分|8時47分','バスを降りる時こくと、着く時こくを分けよう。','20分発なら32分に降りて37分に着く。35分発では52分になるね。'],
+     ['乗りかえ調査','駅発は9時05分、18分、30分。港まで12分、船着き場へ歩いて4分。船は9時35分発で、5分前までに集合。','間に合う一番おそいバスは？','9時05分|9時18分|9時30分','バスが港に着くのは何時までならいい？','9時26分|9時30分|9時31分','船の出発から時間をさかのぼろう。','集合は9時30分。4分歩くから港には26分まで。18分発は港に30分着で間に合わないよ。']);
+    pair('market',
+     ['売り場の記録','朝と昼に調べたよ。つぎ足しはないよ。\nりんご　'+(60+k)+'こ → 25こ\nみかん　40こ → 10こ','朝から昼に多く売れたのは？','りんご|みかん|同じ','合わせて何こ売れた？',(65+k)+'こ|35こ|'+(100+k)+'こ','売れた数は、朝の数から何を引く？','りんごは'+(35+k)+'こ、みかんは30こ。残りが少ないだけでは、よく売れたとは言えないね。'],
+     ['追加のパンが来た','パン屋の朝の数、追加の数、夕方の残りだよ。\n丸パン　40、20、8\n食パン　60、0、12\n売れた分だけへったよ。','多く売れたのは？','丸パン|食パン|同じ','売れた数の差は？','4こ|16こ|8こ','昼に追加された分もふくめて考えよう。','丸パンは40＋20−8＝52こ。食パンは60−12＝48こ。差は4こだよ。']);
+    pair('source',
+     ['行列のひみつ','土曜日の午後3時に、一つの店の前で20人の行列を見た。平日の写真はない。','この記録だけでわかるのは？','調べたときに20人ならんでいた|土曜日が一週間で一番こむ|午後3時が一日で一番こむ','曜日で変わるか調べるなら？','同じ時刻に別の曜日も数える|土曜だけ朝と夕方にも数える|同じ時刻にとなりの店も数える','いつ、どこで、何回見たかな？','1回の記録ではほかの曜日とくらべられない。店と時刻をそろえ、曜日を変えて何週か調べよう。'],
+     ['町全体の意見かな？','駅前で、朝に電車を使う人30人に聞いたよ。24人が「駅の自転車置き場を広げてほしい」と答えた。','町全体の希望として発表してよい？','まだ町全体とは言えない|24人が選んだのでよい|残りの6人に聞き直せばよい','調べ方をどう直す？','駅を使わない人もふくめ、いろいろな地区で聞く|同じ駅で朝の利用者を60人にふやす|希望した24人にくわしい理由を聞く','答えた人に共通することはあるかな？','駅を使う人だけに聞いたよ。人数をふやしても、聞く相手がかたよったままでは町全体の意見とは言えないね。']);
+    pair('farm',
+     ['作物の出荷メモ','家から市場まで1時間。朝8時までに届けるよ。箱づめは収穫のあと30分かかる。','一番おそくて何時に収穫を終えればいい？','6時30分|7時|7時30分','市場までの道が15分長くなったら、箱づめを何時に終える？','6時45分|6時15分|7時15分','収穫、箱づめ、出発、到着の順に線を引こう。','ふだんは7時出発なので6時30分に収穫を終える。道が15分長くなると出発は6時45分。箱づめは出発までに終えよう。'],
+     ['米のとれ方','東の田は同じ広さの区画が6つで、合わせて42ふくろ。西の田は4つで32ふくろ。西の1区画の広さも同じだよ。','1区画あたり多くとれたのは？','西|東|同じ','両方とも同じとれ方で8区画ずつなら、差は？','8ふくろ|10ふくろ|1ふくろ','全体の数を区画の数でわろう。','東は42÷6＝7、西は32÷4＝8。1区画で1ふくろの差だから8区画なら8ふくろだよ。']);
+    pair('library',
+     ['図書館のグラフ','本を借りた人数を表したよ。●は10人、半分の◐は5人だよ。\n月　●●●◐\n火　●●●●\n水　●●◐','月と水の合計は火より何人多い？','20人|15人|25人','月から水までの合計は、のべ何人？','100人|95人|90人','半分の印が二つ集まると何人かな？','月35人、水25人で60人。火40人との差は20人。のべ人数は同じ人が別の日に来ても、そのつど数えるよ。'],
+     ['二つの町の本の数','去年から今年へ、図書館の本がふえたよ。\n山町　'+(200+n*10)+'さつ → '+(260+n*10)+'さつ\n海町　180さつ → 260さつ','ふえた数が大きいのは？','海町|山町|同じ','今年の本の数の差は？',n*10+'さつ|'+(n*10+20)+'さつ|'+(n*10+10)+'さつ','「今年の数」と「ふえた数」に別々の線を引こう。','山町は60さつ、海町は80さつふえた。今年は山町が'+n*10+'さつ多い。ふえた数と、今の数を区別しよう。']);
+    pair('route',
+     ['川をわたる道','学校から公園へ、北橋の道は400mと300m、南橋の道は250mと500m。橋までと橋からの長さで、橋の長さもふくむよ。','ふだん短いのは？','北橋の道|南橋の道|同じ','北橋の道だけ工事で100m遠回り。今はどちらが何m短い？','南橋が50m|北橋が50m|南橋が100m','橋までと橋からを合わせよう。','北は700m、南は750m。工事中は北が800mになるので南が50m短い。'],
+     ['店に届ける道','倉庫から店へ出発。\n北の道　900m・待ち時間なし\n南の道　600m・ふみ切りで5分待つ\nどちらも1分に75m進むよ。','早く着くのは？','北の道|南の道|同じ','南の道で何分待つと同じ時刻に着く？','4分|5分|3分','長さの差を、時間の差になおそう。','北は12分。南は8分に5分を足して13分。道の差300mが4分にあたるので、4分待ちなら同じだね。']);
+    return bank;
+  }
+
+  // Two adjacent choices and two nearby non-neighbours. Only land boundaries count.
+  const borders=[null,null,
+    [3,5,4,6],[2,4,6,7],[3,7,2,15],[2,6,7,15],[5,7,2,3],[4,8,5,3],
+    [9,12,10,14],[10,8,12,13],[9,11,8,13],[10,13,14,7],[8,13,9,14],[11,14,8,9],[13,22,11,12],
+    [16,7,17,8],[17,15,18,19],[16,18,15,20],[17,25,16,20],[20,22,21,15],[15,21,17,18],[20,23,19,22],[19,23,21,24],[21,22,25,19],
+    [23,29,27,28],[26,24,27,23],[27,25,30,23],[26,30,24,25],[27,33,25,29],[24,30,25,28],[27,29,26,28],
+    [32,33,35,26],[31,34,33,28],[31,34,32,35],[33,35,28,27],[32,34,31,33],
+    [37,39,28,33],[36,38,39,33],[37,39,34,44],[36,38,37,44],
+    [41,44,42,45],[40,42,43,44],[41,41,40,43],[40,46,41,42],[40,45,41,46],[44,46,40,41],[43,45,44,40],null];
+  function mapCase(map,p,level,shuffle){
+    const name=id=>map.prefectures.find(x=>x.id===id).name;
+    const row=borders[p.id],hard=level===2&&p.id!==42;
+    const near=shuffle(map.prefectures.filter(x=>x.region===p.region&&x.id!==p.id));
+    const rest=shuffle(map.prefectures.filter(x=>x.region!==p.region));
+    const choices=[p.name,...near.concat(rest).slice(0,level+1).map(x=>x.name)];
+    let reasons,why,explanation;
+    if(row){
+      const yes=shuffle(row.slice(0,2)),no=shuffle(row.slice(2));
+      reasons=(hard?[no[0],...yes]:[yes[0],...no]).map(name);
+      why='金色の場所と、陸でとなり合って'+(hard?'いない':'いる')+'のはどこ？ 海の上の橋やトンネルは数えないよ。';
+      explanation=p.name+'と'+(hard?yes.map(name).join('・'):name(yes[0]))+'は陸でつながっているよ。'+(hard?name(no[0]):no.map(name).join('・'))+'とは陸の境がないね。';
+    }else{
+      const north=p.id===1;
+      why=north?'津軽海峡（つがるかいきょう）の向こうにある、本州で一番北の県は？':'沖縄本島から北東へ、奄美大島（あまみおおしま）を通って九州へ。奄美大島がある県は？';
+      reasons=(north?[2,3,5]:[46,45,42]).map(name);
+      explanation=north?'北海道と青森県の間に津軽海峡があるよ。青森県の南には秋田県と岩手県がある。':'奄美大島は沖縄本島と九州の間にあって、鹿児島県の島だよ。';
+    }
+    return {kind:'日本地図',skill:'map-'+p.id,level,id:'case2/map/'+p.id+'/'+level,target:p.id,title:'地図でたどる都道府県',passage:'',
+      question:{question:'金色の都道府県はどこ？',choices,why,reasons,hint:'「日本全体を見る」で位置を見て、もう一度金色の場所を大きくしよう。'+map.regions[p.region]+'地方だよ。',explanation}};
+  }
+  function prepareCase(entry,shuffle){
+    const q=entry.question,a=q.choices[0],b=q.reasons[0];
+    q.choices=shuffle(q.choices);q.correctChoice=q.choices.indexOf(a);
+    q.reasons=shuffle(q.reasons);q.reasonKey=q.reasons.indexOf(b);
+    q.answer='① '+a+'　② '+b;
+    return Object.assign(entry,{edition:2,done:false,answer:'',reason:'',drawing:[],paper:false,hintUsed:false,answerSeen:false,wrong:0});
+  }
+
   function copy(v){return JSON.parse(JSON.stringify(v));}
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function createStore(storage,random){
@@ -7658,12 +8016,39 @@ window.ReviewPacks=[
     function pick(a){return a[Math.min(a.length-1,Math.floor(random()*a.length))];}
     function open(date,packs,map){
       if(error)throw Error(error);if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('日付を確認してください。');if(get(date))return get(date);
-      var pools={'理科':[],'社会':[],'日本地図':[]};
-      packs.forEach(function(p){if(p.archived)return;p.lessons.forEach(function(l){if(!pools[l.subject])return;l.questions.forEach(function(q){pools[l.subject].push({id:p.id+'/'+p.revision+'/'+l.id+'/'+q.id,title:l.title,passage:l.passage||'',question:copy(q)});});});});
-      if(map)map.prefectures.forEach(function(p){pools['日本地図'].push({id:'japan/'+p.id,target:p.id,title:'金色の都道府県はどこ？',question:{question:'金色のところの名前を、一つえらぼう。',answer:p.name,explanation:map.regions[p.region]+'地方にあるよ。',hint:'読み方は「'+p.reading.slice(0,1)+'」から始まるよ。'}});});
-      var kinds=Object.keys(pools).filter(function(k){return pools[k].length;});if(!kinds.length)throw Error('教材を読み込めませんでした。');var kind=pick(kinds),seen=Object.values(state.days).map(function(d){return d.id;}),fresh=pools[kind].filter(function(d){return !seen.includes(d.id);}),entry=copy(pick(fresh.length?fresh:pools[kind]));
-      if(kind==='日本地図'){var target=map.prefectures.find(function(p){return p.id===entry.target;}),others=map.prefectures.filter(function(p){return p.region===target.region&&p.id!==target.id;});if(others.length<2)others=map.prefectures.filter(function(p){return p.id!==target.id;});var choices=[target];while(choices.length<3){var p=pick(others);choices.push(p);others=others.filter(function(x){return x.id!==p.id;});}for(var i=choices.length-1;i>0;i--){var j=Math.floor(random()*(i+1)),tmp=choices[i];choices[i]=choices[j];choices[j]=tmp;}entry.question.choices=choices.map(function(p){return p.name;});entry.question.correctChoice=choices.findIndex(function(p){return p.id===target.id;});}
-      return save(date,Object.assign(entry,{kind:kind,done:false,answer:'',drawing:[],paper:false,hintUsed:false,answerSeen:false,wrong:0}));
+      function shuffle(source){
+        const a=source.slice();
+        for(let i=a.length-1;i>0;i--){const j=Math.min(i,Math.floor(random()*(i+1)));[a[i],a[j]]=[a[j],a[i]];}return a;
+      }
+      const past=Object.keys(state.days).sort().reverse().filter(key=>key<date&&state.days[key].edition===2).map(key=>({day:key,...state.days[key]}));
+      const kinds=['理科','社会'];if(map&&map.prefectures&&map.prefectures.length===47)kinds.push('日本地図');
+      const used=past.slice(0,past.length%kinds.length).map(d=>d.kind);
+      const pool=kinds.filter(k=>!used.includes(k)),alternatives=pool.filter(k=>!past.length||past[0].kind!==k);
+      const kind=pick(alternatives.length?alternatives:pool),history=past.filter(d=>d.kind===kind);
+      const clean=d=>d.done&&d.rating==='self'&&!d.hintUsed&&d.firstAttempt&&d.firstAttempt.correct;
+      const level=history.length>=2&&history.slice(0,2).every(clean)?2:1;
+      const latest=history.filter((d,i)=>history.findIndex(x=>x.skill===d.skill)===i);
+      const due=latest.find(d=>d.done&&!clean(d)&&!d.review&&Date.parse(date)-Date.parse(d.day)>=3*86400000);
+      let entry;
+      if(kind==='日本地図'){
+        const all=map.prefectures,unused=all.filter(x=>!latest.some(d=>d.target===x.id));
+        const repeat=due&&all.find(p=>p.id===due.target);
+        const p=repeat||pick(unused.length?unused:all.filter(x=>!latest.slice(0,35).some(d=>d.target===x.id)));
+        entry=mapCase(map,p,repeat?(due.level===1?2:1):level,shuffle);
+        if(repeat)entry.review=true;
+      }else{
+        const bank=caseBank(Math.floor(random()*5)).filter(e=>e.kind===kind);
+        const unseen=bank.filter(e=>e.level===level&&!latest.some(d=>d.skill===e.skill));
+        const next=bank.filter(e=>e.level===level&&!latest.slice(0,5).some(d=>d.skill===e.skill));
+        const retry=due&&bank.find(e=>e.skill===due.skill&&e.level!==due.level);
+        if(retry){entry=retry;entry.review=true;}
+        else{
+          entry=pick(unseen.length?unseen:next);
+          const prior=latest.find(d=>d.skill===entry.skill);
+          if(prior&&prior.level===entry.level)entry=bank.find(e=>e.skill===prior.skill&&e.level!==prior.level);
+        }
+      }
+      return save(date,prepareCase(entry,shuffle));
     }
     function update(date,patch){var d=get(date);if(!d)throw Error('問題を開き直してください。');return save(date,Object.assign(d,patch));}
     function complete(date,rating){var d=get(date);if(!d||!d.answerSeen||!(d.answer.trim()||d.drawing.length||d.paper)||!['self','help','again'].includes(rating))throw Error('まず考えて、答え・解説をたしかめよう。');if(rating==='self'&&(d.hintUsed||(d.firstAttempt&&d.firstAttempt.correct===false)))throw Error('ヒントや解説でたしかめた記録を選ぼう。');if(d.done)return d;return update(date,{done:true,rating:rating,completedAt:new Date().toISOString()});}
@@ -7672,26 +8057,62 @@ window.ReviewPacks=[
   var api={createStore:createStore};if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
   var store=createStore(root.localStorage),dialog=null;
   api.item=function(date,today){var d=store.get(date);if(date!==today&&!d)return null;return {id:'daily-detective',title:'探偵クイズ',category:'その他',priority:2,minutes:3,done:!!(d&&d.done),isDetective:true,started:!!d,needsRating:!!(d&&d.answerSeen)};};
-  api.card=function(t,date,readOnly){return '<button type="button" class="todo-card daily-detective-card '+(t.done?'done':'')+'" '+(readOnly?'disabled':'data-daily-detective="'+esc(date)+'"')+'><span class="check" aria-hidden="true">'+(t.done?'✓':'')+'</span><span class="todo-body"><span class="todo-title">🔎 探偵クイズ</span><span class="todo-meta">'+(t.done?'チェック済み · 今日の1問を見る':'理科・社会・日本地図から、今日の1問')+'</span></span><span aria-hidden="true">→</span></button>';};
+  api.card=function(t,date,readOnly){return '<button type="button" class="todo-card daily-detective-card '+(t.done?'done':'')+'" '+(readOnly?'disabled':'data-daily-detective="'+esc(date)+'"')+'><span class="check" aria-hidden="true">'+(t.done?'✓':'')+'</span><span class="todo-body"><span class="todo-title">🔎 探偵クイズ</span><span class="todo-meta">'+(t.done?'チェック済み · 今日の1問を見る':'理科・社会・日本地図から、手がかりをつなぐ1問')+'</span></span><span aria-hidden="true">→</span></button>';};
   api.open=function(date,onDone){
-    if(dialog)return;var d;try{d=store.open(date,root.LearningContent.getPacks(),root.JapanMapData);}catch(e){root.alert(e.message);return;}
+    if(dialog)return;var d;try{d=store.open(date,null,root.JapanMapData);}catch(e){root.alert(e.message);return;}
     var opener=document.activeElement;dialog=document.createElement('dialog');dialog.className='daily-detective-dialog';dialog.setAttribute('aria-label','今日の探偵クイズ');document.body.appendChild(dialog);
     function close(){var expanded=dialog.querySelector('.lc-drawing-expanded [data-expand]');if(expanded)expanded.click();dialog.close();dialog.remove();dialog=null;if(onDone)onDone();var button=document.querySelector('[data-daily-detective="'+date+'"]');if(button)button.focus();else if(opener&&opener.isConnected)opener.focus();}
     dialog.addEventListener('cancel',function(e){e.preventDefault();close();});
     function attempt(fn){try{fn();return true;}catch(e){dialog.querySelector('[data-dd-error]').textContent='保存できませんでした。'+e.message;return false;}}
     function update(patch){return attempt(function(){d=store.update(date,patch);});}
     function paint(){
-      var q=d.question;
-      dialog.innerHTML='<header><div><small>'+esc(date)+' · 今日の1問 · '+esc(d.kind)+'</small><h2>探偵クイズ</h2></div><button data-dd-close>今日はここまで</button></header><p role="alert" data-dd-error></p><h3>'+esc(d.title)+'</h3>'+(d.passage?'<p class="dd-passage">'+esc(d.passage)+'</p>':'')+'<p class="dd-prompt">'+esc(q.question)+'</p>'+(d.target?'<div class="jq-app dd-map">'+root.JapanMapView.html(root.JapanMapData,{target:d.target,hideNames:true,static:true})+'</div>':'')+(q.choices?'<div class="dd-choices">'+q.choices.map(function(c,i){return '<button data-dd-choice="'+i+'" aria-pressed="'+(d.answer===c)+'">'+esc(c)+'</button>';}).join('')+'</div>':'<div data-dd-drawing></div><details><summary>キーボードで答える</summary><textarea data-dd-answer rows="3" maxlength="6000" aria-label="自分の答え">'+esc(d.answer)+'</textarea></details><label class="dd-paper"><input type="checkbox" data-dd-paper '+(d.paper?'checked':'')+'> 紙に書いた・声で答えた</label>')+'<div class="dd-actions"><button data-dd-hint>小さなヒント</button><button data-dd-solution>答え・解説をたしかめる</button></div>'+(d.hintUsed?'<p class="dd-hint">'+esc(q.hint)+'</p>':'')+(d.answerSeen?(d.firstAttempt&&d.firstAttempt.correct!==null?'<p class="dd-check" role="status">'+(d.firstAttempt.correct?'○ 正解！':'最初の答えとは違ったね。解説でたしかめよう。')+'</p>':'')+'<section class="dd-solution"><b>答えの例</b><p>'+esc(q.answer)+'</p><p>'+esc(q.explanation)+'</p></section><p>答えとくらべて、どうだった？ まちがえても、ヒントを使っても大丈夫。</p><div class="dd-ratings"><button data-dd-rating="self" '+(d.hintUsed||(d.firstAttempt&&d.firstAttempt.correct===false)?'disabled':'')+'>自分でできた</button><button data-dd-rating="help">たしかめてわかった</button><button data-dd-rating="again">また練習したい</button></div>':'')+(d.done?'<p class="dd-done" role="status">✓ 今日の探偵クイズ、チェックできたね！</p><button data-dd-finish>きょうのToDoにもどる</button>':'')+'<p class="dd-note">答えとチェックはこの端末に保存します。ふり返りは自分で確認する記録です。</p>';
+      var q=d.question,two=d.edition===2,locked=two&&d.answerSeen;
+      const nextPart=two&&d.answer?'<section class="dd-second"><p class="dd-prompt" tabindex="-1">② '+esc(q.why)+'</p><div class="dd-choices">'+q.reasons.map((c,i)=>'<button data-dd-reason="'+i+'" '+(locked?'disabled':'')+' aria-pressed="'+(d.reason===c)+'">'+esc(c)+'</button>').join('')+'</div></section>':'';
+      const checks=locked?'<p class="dd-check" tabindex="-1" role="status">'+(d.firstAttempt.correct?'○ 二つとも正解！':(d.firstAttempt.main?'① は正解。② を解説でたしかめよう。':d.firstAttempt.second?'② は正解。① を解説でたしかめよう。':'① と ② を、解説とくらべてみよう。'))+'</p>':'';
+      if(two)dialog.classList.add('dd-case');
+      dialog.innerHTML='<header><div><small>'+esc(date)+' · 今日の1問 · '+esc(d.kind)+'</small><h2>探偵クイズ</h2></div><button data-dd-close>今日はここまで</button></header><p role="alert" data-dd-error></p><h3>'+(d.review?'もう一度調査　':'')+esc(d.title)+'</h3>'+(d.passage?'<p class="dd-passage">'+esc(d.passage)+'</p>':'')+'<p class="dd-prompt">'+(two?'① ':'')+esc(q.question)+'</p>'+(d.target?'<div class="jq-app dd-map">'+root.JapanMapView.html(root.JapanMapData,{target:d.target,hideNames:true,static:true})+'</div>':'')+(q.choices?'<div class="dd-choices">'+q.choices.map(function(c,i){return '<button data-dd-choice="'+i+'" '+(locked?'disabled':'')+' aria-pressed="'+(d.answer===c)+'">'+esc(c)+'</button>';}).join('')+'</div>':'<div data-dd-drawing></div><details><summary>キーボードで答える</summary><textarea data-dd-answer rows="3" maxlength="6000" aria-label="自分の答え">'+esc(d.answer)+'</textarea></details><label class="dd-paper"><input type="checkbox" data-dd-paper '+(d.paper?'checked':'')+'> 紙に書いた・声で答えた</label>') +nextPart+'<div class="dd-actions" '+(locked?'hidden style="display:none"':'')+'><button data-dd-hint>小さなヒント</button><button data-dd-solution '+(two&&(!d.answer||!d.reason)?'disabled':'')+'>'+(two?(!d.answer?'① をえらんで ② へ':!d.reason?'② もえらぼう':'二つの答えをたしかめる'):'答え・解説をたしかめる')+'</button></div>'+(d.hintUsed?'<p class="dd-hint">'+esc(q.hint)+'</p>':'')+(d.answerSeen?(two?checks:d.firstAttempt&&d.firstAttempt.correct!==null?'<p class="dd-check" role="status">'+(d.firstAttempt.correct?'○ 正解！':'最初の答えとは違ったね。解説でたしかめよう。')+'</p>':'')+'<section class="dd-solution"><b>'+(two?'調査の答え':'答えの例')+'</b><p>'+esc(q.answer)+'</p><p>'+esc(q.explanation)+'</p></section><p>答えとくらべて、どうだった？ まちがえても、ヒントを使っても大丈夫。</p><div class="dd-ratings"><button data-dd-rating="self" '+(d.done||d.hintUsed||(d.firstAttempt&&d.firstAttempt.correct===false)?'disabled':'')+'>自分でできた</button><button data-dd-rating="help" '+(d.done?'disabled':'')+'>たしかめてわかった</button><button data-dd-rating="again" '+(d.done?'disabled':'')+'>また練習したい</button></div>':'')+(d.done?'<p class="dd-done" role="status">✓ 今日の探偵クイズ、チェックできたね！</p><button data-dd-finish>きょうのToDoにもどる</button>':'')+'<p class="dd-note">答えとチェックはこの端末に保存します。ふり返りは自分で確認する記録です。</p>';
       dialog.querySelector('[data-dd-close]').onclick=close;var finish=dialog.querySelector('[data-dd-finish]');if(finish)finish.onclick=close;
-      dialog.querySelectorAll('[data-dd-choice]').forEach(function(b){b.onclick=function(){if(update({answer:q.choices[+b.dataset.ddChoice]}))paint();};});
+      function reveal(selector){const el=dialog.querySelector(selector);if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'});}}
+      dialog.querySelectorAll('[data-dd-choice]').forEach(function(b){b.onclick=function(){
+        const value=q.choices[+b.dataset.ddChoice];
+        if(!locked&&update(two?{answer:value,reason:d.answer===value?d.reason:''}:{answer:value})){paint();if(two)reveal('.dd-second .dd-prompt');}
+      };});
+      dialog.querySelectorAll('[data-dd-reason]').forEach(function(b){b.onclick=function(){
+        if(!locked&&update({reason:q.reasons[+b.dataset.ddReason]})){paint();reveal('[data-dd-solution]');}
+      };});
       var answer=dialog.querySelector('[data-dd-answer]');if(answer)answer.oninput=function(){update({answer:answer.value});};
       var paper=dialog.querySelector('[data-dd-paper]');if(paper)paper.onchange=function(){if(!update({paper:paper.checked}))paper.checked=d.paper;};
-      if(d.target)root.JapanMapView.attach(dialog,root.JapanMapData,{target:d.target});
+      if(d.target){
+        const map=root.JapanMapData;
+        root.JapanMapView.attach(dialog,map,{target:d.target});
+        if(locked){
+          const section=dialog.querySelector('.dd-solution');
+          section.insertAdjacentHTML('beforeend','<details class="dd-locate"><summary>地図で答え合わせ</summary><p>名前をおすと、その場所が金色になるよ。</p><div class="dd-actions"></div><div class="jq-app dd-map"></div></details>');
+          const detail=section.querySelector('.dd-locate'),area=detail.querySelector('.dd-map');
+          function showPlace(id){
+            area.innerHTML=root.JapanMapView.html(map,{target:id,hideNames:true,static:true});
+            root.JapanMapView.attach(area,map,{target:id});
+            detail.querySelectorAll('[data-place]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.place)===id?'true':'false'));
+          }
+          const names=[...new Set([q.choices[q.correctChoice],...q.reasons,...q.choices])];
+          names.forEach(name=>{
+            const place=map.prefectures.find(p=>p.name===name);if(!place)return;
+            const button=document.createElement('button');button.textContent=name;button.dataset.place=place.id;
+            button.onclick=()=>showPlace(place.id);detail.querySelector('.dd-actions').appendChild(button);
+          });
+          detail.ontoggle=()=>{if(detail.open&&!area.firstChild)showPlace(d.target);};
+        }
+      }
       var drawing=dialog.querySelector('[data-dd-drawing]');if(drawing&&root.LessonDrawing)root.LessonDrawing.mount(drawing,d.drawing,function(lines){if(!update({drawing:lines}))throw Error('筆跡を保存できませんでした。');});
-      dialog.querySelector('[data-dd-hint]').onclick=function(){if(update({hintUsed:true}))paint();};
-      dialog.querySelector('[data-dd-solution]').onclick=function(){if(!d.answer.trim()&&!d.drawing.length&&!d.paper){dialog.querySelector('[data-dd-error]').textContent='まず考えを残そう。紙や声で答えてもいいよ。';return;}var first=d.firstAttempt||{answer:d.answer,hintUsed:d.hintUsed,correct:q.choices&&Number.isInteger(q.correctChoice)?d.answer===q.choices[q.correctChoice]:null};if(update({answerSeen:true,firstAttempt:first}))paint();};
-      dialog.querySelectorAll('[data-dd-rating]').forEach(function(b){b.onclick=function(){if(attempt(function(){d=store.complete(date,b.dataset.ddRating);}))paint();};});
+      dialog.querySelector('[data-dd-hint]').onclick=function(){if(!locked&&update({hintUsed:true})){paint();if(two)dialog.querySelector(".dd-hint").scrollIntoView({block:"nearest"});}};
+      dialog.querySelector('[data-dd-solution]').onclick=function(){if(two){
+        if(locked||!d.answer||!d.reason)return;
+        const main=d.answer===q.choices[q.correctChoice],second=d.reason===q.reasons[q.reasonKey];
+        if(update({answerSeen:true,firstAttempt:{answer:d.answer,reason:d.reason,hintUsed:d.hintUsed,main,second,correct:main&&second}})){
+          paint();reveal('.dd-check');dialog.querySelector('.dd-solution').scrollIntoView({block:'nearest'});
+        }return;
+      }if(!d.answer.trim()&&!d.drawing.length&&!d.paper){dialog.querySelector('[data-dd-error]').textContent='まず考えを残そう。紙や声で答えてもいいよ。';return;}var first=d.firstAttempt||{answer:d.answer,hintUsed:d.hintUsed,correct:q.choices&&Number.isInteger(q.correctChoice)?d.answer===q.choices[q.correctChoice]:null};if(update({answerSeen:true,firstAttempt:first}))paint();};
+      dialog.querySelectorAll('[data-dd-rating]').forEach(function(b){b.onclick=function(){if(attempt(function(){d=store.complete(date,b.dataset.ddRating);})){paint();if(two)reveal("[data-dd-finish]");}};});
     }
     dialog.showModal();paint();dialog.querySelector('[data-dd-close]').focus();
   };
@@ -7703,7 +8124,7 @@ window.ReviewPacks=[
 (function(){
   "use strict";
 
-  var APP_VERSION = "2026.12.19.1";
+  var APP_VERSION = "2026.12.30.1";
 
   var STORAGE_KEY = "riho-study-state-v1";
   var state = {
